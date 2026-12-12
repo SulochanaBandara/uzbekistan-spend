@@ -483,7 +483,7 @@ function renderHome() {
   const m = S.me, first = m.name.split(' ')[0];
   $('hero-title').textContent = `Hi ${first} 👋`; $('hero-sub').classList.add('hidden');
   $('eyebrow').textContent = `${m.country} · STEAM AHEAD · YALA 2026`;
-  $('h-usd').textContent = usd(Math.round(m.total_usd)); $('h-uzs').textContent = '≈ ' + fmt(m.total_uzs) + " so'm";
+  $('h-usd').textContent = m.total_usd < 1000 ? usd2(m.total_usd) : usd(Math.round(m.total_usd)); $('h-uzs').textContent = '≈ ' + fmt(m.total_uzs) + " so'm";
   $('h-count').textContent = m.entries.length;
   $('h-today').textContent = m.today_count ? `${m.today_count} logged today. Great going!` : 'Nothing logged today yet';
   const seen = new Set(m.entries.map(e => e.city));
@@ -513,8 +513,8 @@ function renderHome() {
 }
 
 // ---------- sheets ----------
-function openSheet(id) { $('sheet-bg').style.display = 'block'; requestAnimationFrame(() => $(id).classList.add('open')) }
-function closeSheets() { ['sheet','pass-sheet'].forEach(id => $(id).classList.remove('open')); setTimeout(() => $('sheet-bg').style.display = 'none', 220) }
+function openSheet(id) { const el = $(id); el._want = true; $('sheet-bg').style.display = 'block'; requestAnimationFrame(() => { if (el._want) el.classList.add('open') }) }
+function closeSheets() { ['sheet','pass-sheet'].forEach(id => { $(id)._want = false; $(id).classList.remove('open') }); setTimeout(() => { if (!$('sheet')._want && !$('pass-sheet')._want) $('sheet-bg').style.display = 'none' }, 220) }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheets() });
 
 // ---------- add ----------
