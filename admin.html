@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Live dashboard | My Uzbekistan Spend</title>
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--navy:#1F3864;--teal:#0F766E;--ink:#1c2430;--mute:#64748b;--line:#e5e9f0;--bg:#f4f6fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:18px 24px}
+header small{opacity:.75;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+header h1{margin:2px 0 0;font-size:22px}
+main{max-width:1100px;margin:0 auto;padding:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{display:block;font-size:26px;letter-spacing:-.02em}
+.kpi span{color:var(--mute);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:6px;background:#e6f4f1;border-radius:4px;margin-top:3px}
+.bar i{display:block;height:6px;background:var(--teal);border-radius:4px}
+button{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;background:var(--teal);color:#fff;font-size:14px}
+button.sec{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+input{padding:10px;border:1.5px solid var(--line);border-radius:10px;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.err{color:#b42318;margin-top:8px}
+.hidden{display:none}
+h2{font-size:16px;margin:0 0 10px}
+.muted{color:var(--mute)}
+</style>
+</head>
+<body>
+<header><small>SIMCC Secretariat · STEAM AHEAD 2026 & YALA 2026</small><h1>Uzbekistan spending: live dashboard</h1></header>
+<main>
+  <div class="card hidden" id="setup">
+    <h2>Create the admin passcode</h2>
+    <p class="muted">This is done once. Choose at least 8 characters and keep it private. Anyone with it can see the combined data.</p>
+    <div class="row"><input id="s-code" type="password" placeholder="New passcode"><input id="s-code2" type="password" placeholder="Repeat passcode"><button onclick="doSetup()">Save passcode</button></div>
+    <div class="err" id="s-err"></div>
+  </div>
+  <div class="card hidden" id="login">
+    <h2>Enter the admin passcode</h2>
+    <div class="row"><input id="a-code" type="password" placeholder="Passcode" onkeydown="if(event.key==='Enter')doLogin()"><button onclick="doLogin()">Open dashboard</button></div>
+    <div class="err" id="a-err"></div>
+  </div>
+
+  <div id="dash" class="hidden">
+    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+      <div class="muted" id="d-updated"></div>
+      <div class="row">
+        <button class="sec" onclick="load()">Refresh</button>
+        <button onclick="exportCsv()">Download CSV for Excel</button>
+        <button class="sec" onclick="remindNow()">Send reminder to everyone now</button>
+      </div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid" style="margin-top:14px">
+      <div class="card"><h2>By country</h2><table id="t-country"></table></div>
+      <div class="card"><h2>By category</h2><table id="t-cat"></table></div>
+      <div class="card"><h2>By city</h2><table id="t-city"></table></div>
+      <div class="card"><h2>By day</h2><table id="t-day"></table></div>
+      <div class="card"><h2>Who has joined</h2><table id="t-role"></table></div>
+      <div class="card"><h2>Exchange rate used</h2>
+        <p class="muted" style="margin-top:0">All so'm amounts convert to USD at this rate.</p>
+        <div class="row"><input id="r-rate" type="number" style="width:140px"><span class="muted">so'm per US$</span><button class="sec" onclick="setRate()">Update</button></div>
+        <div class="err" id="r-err"></div>
+      </div>
+    </div>
+    <p class="muted" style="font-size:13px">Individual names are never shown here. The CSV uses anonymous participant codes. Paste it into the Live_Tracker_Paste tab of the Economic Impact Calculator.</p>
+  </div>
+</main>
+<script>
+const SB = 'https://hdkztvkdoehnvuwvbnfm.supabase.co', KEY = 'sb_publishable_TatezlsEtxRr1yaIMOcn3g_9a5xQ8Oc';
+const $ = id => document.getElementById(id);
+async function rpc(fn, args) { const r = await fetch(`${SB}/rest/v1/rpc/${fn}`, {method: 'POST', headers: {apikey: KEY, 'Content-Type': 'application/json'}, body: JSON.stringify(args || {})});
+  const t = await r.text(); let d = null; try { d = t ? JSON.parse(t) : null } catch (e) { d = t } if (!r.ok) throw new Error((d && d.message) || 'Error'); return d }
+const usd = n => '$' + Number(n || 0).toLocaleString('en-US', {maximumFractionDigits: 0});
+const CAT = {shopping: 'Shopping & souvenirs', food: 'Food & cafés', transport: 'Taxi & transport', hotel: 'Extra hotel nights', sightseeing: 'Tickets & tours', other: 'SIM & other'};
+const ROLE = {student: 'Students', parent: 'Parents / guardians', sibling: 'Brothers / sisters', teacher: 'Teachers / chaperones', country_partner: 'Country Partners', other: 'Other family / companions'};
+let CODE = sessionStorage.getItem('uzs_admin');
+function show(id) { ['setup','login','dash'].forEach(x => $(x).classList.toggle('hidden', x !== id)) }
+async function boot() { if (CODE) return load(); const ok = await rpc('admin_is_setup', {}); show(ok ? 'login' : 'setup') }
+async function doSetup() { const a = $('s-code').value, b = $('s-code2').value; $('s-err').textContent = '';
+  if (a !== b) return $('s-err').textContent = 'The two passcodes do not match.';
+  try { await rpc('admin_setup', {p_code: a}); CODE = a; sessionStorage.setItem('uzs_admin', a); load() } catch (e) { $('s-err').textContent = e.message } }
+async function doLogin() { CODE = $('a-code').value; $('a-err').textContent = ''; try { await load(true) } catch (e) { $('a-err').textContent = e.message } }
+function table(el, head, rows, valIdx) { const max = Math.max(1, ...rows.map(r => Number(r[valIdx]) || 0));
+  el.innerHTML = '<tr>' + head.map((h, i) => `<th class="${i ? 'n' : ''}">${h}</th>`).join('') + '</tr>' + (rows.length ? rows.map(r => '<tr>' + r.map((c, i) => i === 0
+    ? `<td>${esc(c)}<div class="bar"><i style="width:${(Number(r[valIdx]) || 0) / max * 100}%"></i></div></td>` : `<td class="n">${esc(c)}</td>`).join('') + '</tr>').join('') : '<tr><td class="muted">No data yet</td></tr>') }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])) }
+async function load(fromLogin) {
+  let d; try { d = await rpc('admin_summary', {p_code: CODE}) } catch (e) { sessionStorage.removeItem('uzs_admin'); CODE = null; if (fromLogin) throw e; return show('login') }
+  sessionStorage.setItem('uzs_admin', CODE); show('dash');
+  $('kpis').innerHTML = [[usd(d.total_usd), 'Total spend logged (USD)'], [d.participants, 'People joined'], [d.active_today, 'Logged something today'], [d.with_reminders, 'Reminders switched on'], [d.entries, 'Entries'], [d.participants ? usd(d.total_usd / d.participants) : '$0', 'Average per person so far']]
+    .map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+  table($('t-country'), ['Country', 'People', 'USD'], d.by_country.map(r => [r.country, r.people, usd(r.usd)]), 1);
+  table($('t-cat'), ['Category', 'Entries', 'USD'], d.by_category.map(r => [CAT[r.category] || r.category, r.n, usd(r.usd)]), 1);
+  table($('t-city'), ['City', 'Entries', 'USD'], d.by_city.map(r => [r.city, r.n, usd(r.usd)]), 1);
+  table($('t-day'), ['Day', 'Entries', 'USD'], d.by_day.map(r => [new Date(r.spent_on + 'T12:00').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'}), r.n, usd(r.usd)]), 1);
+  table($('t-role'), ['Role', 'People'], d.by_role.map(r => [ROLE[r.role] || r.role, r.n]), 1);
+  $('r-rate').value = d.rate; $('d-updated').textContent = 'Updated ' + new Date().toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'});
+}
+async function exportCsv() {
+  const rows = await rpc('admin_export', {p_code: CODE});
+  const cols = ['participant_ref','country','role','grade','under18','events','family_code','first_visit','spent_on','category','city','amount','currency','amount_usd'];
+  const q = v => { if (v === null || v === undefined) return ''; const s = String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s };
+  const csv = '﻿' + cols.join(',') + '\n' + rows.map(r => cols.map(c => q(r[c])).join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'}));
+  a.download = 'uzbekistan_spend_tracker_' + new Date().toISOString().slice(0, 10) + '.csv'; a.click();
+}
+async function remindNow() { if (!confirm('Send a reminder notification to everyone who has switched reminders on?')) return;
+  try { await rpc('admin_send_reminders_now', {p_code: CODE}); alert('Sent. Phones should receive it within a minute.') } catch (e) { alert(e.message) } }
+async function setRate() { $('r-err').textContent = ''; try { await rpc('admin_set_rate', {p_code: CODE, p_rate: Number($('r-rate').value)}); load() } catch (e) { $('r-err').textContent = e.message } }
+boot();
+</script>
+</body>
+</html>
