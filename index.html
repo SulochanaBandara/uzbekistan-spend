@@ -388,7 +388,7 @@ function toast(m, icon) { const t = $('toast'); t.innerHTML = ''; if (icon) { co
 const HERO = {welcome: ['My Uzbekistan Spend', "Log every so'm in seconds. Together we show what our delegations bring to Uzbekistan."], join: ['Create your delegate pass', 'One minute, once. Then every spend takes five seconds.'], code: ["You're in! 🎉", 'Save your login code. It brings your entries back on any phone.'], login: ['Welcome back', 'Enter the login code from your delegate pass.']};
 function go(v) {
   ['welcome','join','code','login','home'].forEach(x => $('v-' + x).classList.toggle('hidden', x !== v));
-  if (HERO[v]) { $('hero-title').textContent = HERO[v][0]; $('hero-sub').textContent = HERO[v][1]; $('hero-sub').classList.remove('hidden') }
+  if (HERO[v]) { $('eyebrow').textContent = 'STEAM AHEAD 2026 · YALA 2026 · Uzbekistan'; $('hero-title').textContent = HERO[v][0]; $('hero-sub').textContent = HERO[v][1]; $('hero-sub').classList.remove('hidden') }
   window.scrollTo(0, 0);
 }
 const fmt = n => Math.round(Number(n)).toLocaleString('en-US');
