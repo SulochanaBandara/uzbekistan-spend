@@ -3,219 +3,367 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Uzbekistan Spend | STEAM AHEAD & YALA 2026</title>
-<meta name="description" content="Log what you spend in Uzbekistan during STEAM AHEAD 2026 and YALA 2026, in seconds.">
-<meta name="theme-color" content="#1F3864">
+<title>My Uzbekistan Spend | STEAM AHEAD 2026 & YALA 2026</title>
+<meta name="description" content="The official spend log for STEAM AHEAD 2026 and YALA 2026 delegations in Uzbekistan.">
+<meta name="theme-color" content="#0F2038">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/icons/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="UZ Spend">
 <style>
-:root{--navy:#1F3864;--teal:#0F766E;--teal2:#14B8A6;--ink:#1c2430;--mute:#64748b;--line:#e5e9f0;--bg:#f4f6fa;--gold:#B7791F;--red:#b42318}
+:root{
+  --sapphire:#0F2038; --sapphire2:#143B52; --gold:#C8A24A; --gold-soft:#F3E8C9; --teal:#1A6B7C; --teal-dark:#145664;
+  --ivory:#F8F6F1; --ink:#14202E; --mute:#5B6676; --line:#E4DFD3; --card:#FFFFFF; --red:#B42318; --ok:#127A4B;
+  --shadow:0 1px 2px rgba(15,32,56,.06),0 6px 20px rgba(15,32,56,.07);
+  --tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg fill='none' stroke='%23C8A24A' stroke-width='1.2' opacity='.55'%3E%3Cpath d='M18 3l4.2 6.8L30 9l-.8 7.8L36 21l-6.8 4.2L30 33l-7.8-.8L18 39l-4.2-6.8L6 33l.8-7.8L0 21l6.8-4.2L6 9l7.8.8z' transform='translate(0 -3)'/%3E%3Ccircle cx='18' cy='18' r='4.5'/%3E%3C/g%3E%3C/svg%3E");
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-.wrap{max-width:520px;margin:0 auto;padding:0 16px calc(110px + env(safe-area-inset-bottom))}
-header.top{background:var(--navy);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 22px;border-radius:0 0 22px 22px}
-header.top .kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
-header.top h1{margin:4px 0 0;font-size:24px;line-height:1.2}
-.card{background:#fff;border-radius:18px;padding:18px;margin-top:14px;box-shadow:0 1px 2px rgba(16,24,40,.06);border:1px solid var(--line)}
-.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px 16px;font-size:17px;font-weight:700;cursor:pointer;background:var(--teal);color:#fff}
-.btn.secondary{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
-.btn.small{display:inline-block;width:auto;padding:9px 14px;font-size:14px;border-radius:10px}
-.btn:disabled{opacity:.5}
-label.l{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
-input[type=text],input[type=date],select,textarea{width:100%;padding:13px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;background:#fff;color:var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 13px;font-size:14px;cursor:pointer;color:var(--ink)}
-.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+html,body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+button,input,select{font:inherit}
+.wrap{max-width:540px;margin:0 auto;padding:0 16px calc(120px + env(safe-area-inset-bottom))}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:linear-gradient(160deg,var(--sapphire) 0%,var(--sapphire2) 100%);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 30px;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--tile) repeat-x;background-size:28px 28px;opacity:.9}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 100% 0%,rgba(200,162,74,.18) 0,transparent 55%);pointer-events:none}
+.hero .inner{position:relative;max-width:540px;margin:0 auto}
+.lockup{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--ivory);border-radius:16px;padding:7px 10px;box-shadow:0 2px 10px rgba(0,0,0,.18);border:1px solid rgba(200,162,74,.55)}
+.lockup img{height:40px;width:auto;max-width:23%;object-fit:contain;display:block}
+.lockup .sep{width:1px;align-self:stretch;background:var(--line)}
+.eyebrow{margin-top:16px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.hero h1{margin:4px 0 0;font-size:27px;line-height:1.15;letter-spacing:-.01em;font-weight:800}
+.hero p.sub{margin:6px 0 0;color:rgba(255,255,255,.82);font-size:14.5px}
+
+/* ---------- Cards ---------- */
+.card{background:var(--card);border-radius:20px;padding:18px;margin-top:14px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.card.lift{margin-top:-18px;position:relative;z-index:2}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:15px;padding:14px 16px;font-size:17px;font-weight:700;cursor:pointer;background:var(--teal);color:#fff;transition:transform .08s ease,background .15s}
+.btn:active{transform:scale(.985)}
+.btn.gold{background:linear-gradient(180deg,#D4B05A,#B89035);color:#1B1405}
+.btn.ghost{background:#fff;color:var(--sapphire);border:1.5px solid var(--line)}
+.btn.small{display:inline-flex;width:auto;min-height:44px;padding:10px 16px;font-size:15px;border-radius:12px}
+.btn:disabled{opacity:.55}
+label.l{display:block;font-weight:700;font-size:14px;margin:16px 0 7px;color:var(--sapphire)}
+.input,select{width:100%;min-height:50px;padding:12px 14px;border:1.5px solid var(--line);border-radius:13px;font-size:16px;background:#fff;color:var(--ink);outline:none}
+.input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(26,107,124,.15)}
 .hint{font-size:13px;color:var(--mute);margin-top:6px}
 .muted{color:var(--mute)}
-.big{font-size:34px;font-weight:800;letter-spacing:-.02em}
-.row{display:flex;gap:10px;align-items:center}
-.row > *{flex:1}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.tile{border:1.5px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center;background:#fff;cursor:pointer;font-size:13px;font-weight:600}
-.tile .e{font-size:26px;display:block;margin-bottom:4px}
-.tile.on{border-color:var(--teal);background:#ecfdf8}
-.amount{font-size:30px;font-weight:800;text-align:center;padding:14px;border-radius:14px}
-.seg{display:flex;background:#eef2f7;border-radius:12px;padding:4px}
-.seg button{flex:1;border:0;background:transparent;padding:9px;border-radius:9px;font-weight:700;color:var(--mute);font-size:15px}
-.seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.list .day{font-size:13px;font-weight:700;color:var(--mute);margin:16px 2px 6px;text-transform:uppercase;letter-spacing:.04em}
-.item{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
-.item .e{font-size:22px}
-.item .t{flex:1;min-width:0}
-.item .t b{display:block;font-size:15px}
-.item .t span{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-.item .a{text-align:right;font-weight:700;font-size:15px}
-.item .a small{display:block;font-weight:500;color:var(--mute);font-size:12px}
-.x{border:0;background:transparent;color:#98a2b3;font-size:20px;padding:4px 6px;cursor:pointer}
-.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));width:min(488px,calc(100% - 32px));box-shadow:0 8px 24px rgba(15,118,110,.35);z-index:5}
-.sheet-bg{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:10;display:none}
-.sheet{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-radius:22px 22px 0 0;max-height:92vh;overflow:auto;z-index:11;padding:18px 16px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .22s ease}
-.sheet.open{transform:none}
-.sheet .inner{max-width:520px;margin:0 auto}
-.grab{width:42px;height:5px;background:#cbd5e1;border-radius:9px;margin:0 auto 10px}
-.toast{position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%) translateY(-140%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-weight:600;transition:transform .2s;z-index:20;max-width:90%}
-.toast.show{transform:translateX(-50%)}
-.code{font:800 30px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-align:center;background:#fff8e6;border:2px dashed var(--gold);border-radius:14px;padding:16px;color:var(--navy)}
-.notice{background:#ecfdf8;border:1px solid #99e2d3;border-radius:14px;padding:12px 14px;font-size:14px}
-.warn{background:#fff8e6;border-color:#f4d58d}
-.err{color:var(--red);font-size:14px;margin-top:10px;min-height:1em}
+.err{color:var(--red);font-size:14px;margin-top:10px;font-weight:600}
+.err:empty{margin:0}
 .hidden{display:none!important}
-.stat{display:flex;gap:10px;margin-top:10px}
-.stat div{flex:1;background:#f8fafc;border-radius:12px;padding:10px;text-align:center}
-.stat b{display:block;font-size:18px}
-.stat span{font-size:12px;color:var(--mute)}
-a{color:var(--teal)}
+a{color:var(--teal);font-weight:600}
+
+/* chips & pills */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 15px;font-size:14.5px;font-weight:600;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--sapphire);border-color:var(--sapphire);color:#fff}
+.chip.goldon.on{background:var(--gold-soft);border-color:var(--gold);color:#4A3A10}
+
+/* welcome perks */
+.perks{display:grid;gap:12px;margin:2px 0 4px}
+.perk{display:flex;gap:12px;align-items:flex-start}
+.perk .ic{flex:0 0 38px;height:38px;border-radius:12px;background:var(--gold-soft);display:grid;place-items:center;font-size:19px}
+.perk b{display:block;font-size:15px;color:var(--sapphire)}
+.perk span{font-size:13.5px;color:var(--mute)}
+
+/* country picker */
+.picker{position:relative}
+.picker .list{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1.5px solid var(--line);border-radius:14px;box-shadow:var(--shadow);max-height:280px;overflow:auto;z-index:30}
+.picker .opt{display:flex;gap:10px;align-items:center;width:100%;min-height:46px;padding:10px 14px;border:0;background:#fff;text-align:left;cursor:pointer;font-size:15.5px;color:var(--ink)}
+.picker .opt:hover,.picker .opt.act{background:#F1EEE6}
+.picker .flag{font-size:20px;width:26px;text-align:center}
+.picker .selected{display:flex;align-items:center;gap:10px}
+
+/* pass card */
+.pass{position:relative;border-radius:20px;padding:20px 18px 18px;background:linear-gradient(150deg,#132A45,#0F2038 60%,#1A3550);color:#fff;overflow:hidden;border:1px solid rgba(200,162,74,.6)}
+.pass::before{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;background:var(--tile);background-size:36px;opacity:.35;border-radius:50%}
+.pass .lbl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.pass .who{font-size:15px;opacity:.85;margin-top:2px}
+.pass .code{font:800 34px/1.1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.1em;margin:14px 0 14px;color:#fff}
+.pass .row{display:flex;gap:10px}
+.pass .row .btn{min-height:46px;font-size:15px}
+
+/* impact card */
+.impact .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.impact .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:800}
+.impact .usd{font-size:40px;font-weight:800;letter-spacing:-.02em;color:var(--sapphire);line-height:1.05;margin-top:6px}
+.impact .uzs{font-size:15px;color:var(--mute);margin-top:2px}
+.impact .count{text-align:center;background:var(--ivory);border-radius:14px;padding:8px 12px;min-width:84px}
+.impact .count b{display:block;font-size:24px;color:var(--sapphire)}
+.impact .count span{font-size:11.5px;color:var(--mute)}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.badge{font-size:13px;font-weight:700;padding:7px 11px;border-radius:999px;border:1.5px dashed #D6D0C2;color:#9AA2AD}
+.badge.on{border:1.5px solid var(--gold);background:var(--gold-soft);color:#4A3A10}
+.mini{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+
+/* reminders */
+.remind{background:linear-gradient(135deg,#FFFDF7,#FBF4E2);border-color:#EBD9A8}
+.remind h3{margin:0;font-size:17px;color:var(--sapphire)}
+.times{display:flex;gap:8px;margin:12px 0}
+.times span{flex:1;text-align:center;background:#fff;border:1px solid #EBD9A8;border-radius:12px;padding:8px 4px;font-weight:800;color:var(--sapphire);font-size:15px}
+.times small{display:block;font-weight:600;color:var(--mute);font-size:11px}
+.steps{display:grid;gap:8px;margin:12px 0}
+.step{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #EBD9A8;border-radius:12px;padding:10px 12px;font-size:14.5px}
+.step .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--sapphire);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.on-note{display:flex;align-items:center;gap:10px;background:#EAF5F1;border:1px solid #B9DDD0;border-radius:16px;padding:12px 14px;margin-top:14px;font-size:14.5px}
+
+/* list */
+.day{font-size:12.5px;font-weight:800;color:var(--mute);margin:20px 4px 8px;text-transform:uppercase;letter-spacing:.08em}
+.item{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 10px 12px 12px;margin-bottom:8px;box-shadow:0 1px 2px rgba(15,32,56,.04)}
+.item .e{flex:0 0 42px;height:42px;border-radius:13px;background:var(--ivory);display:grid;place-items:center;font-size:21px}
+.item .t{flex:1;min-width:0}
+.item .t b{display:block;font-size:15px;color:var(--ink)}
+.item .t span{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.item .a{text-align:right;font-weight:800;font-size:15px;color:var(--sapphire);white-space:nowrap}
+.item .a small{display:block;font-weight:600;color:var(--mute);font-size:12px}
+.x{flex:0 0 40px;height:44px;border:0;background:transparent;color:#A3A9B3;font-size:22px;cursor:pointer;border-radius:10px}
+.empty{text-align:center;padding:26px 18px}
+.empty .big{font-size:40px}
+
+/* FAB */
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));width:min(508px,calc(100% - 32px));min-height:58px;font-size:18px;box-shadow:0 10px 26px rgba(26,107,124,.38);z-index:5}
+.fab:active{transform:translateX(-50%) scale(.985)}
+
+/* sheet */
+.sheet-bg{position:fixed;inset:0;background:rgba(10,20,35,.5);z-index:10;display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:var(--ivory);border-radius:24px 24px 0 0;max-height:94vh;overflow:auto;z-index:11;padding:10px 16px calc(22px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .24s cubic-bezier(.2,.8,.2,1),visibility 0s linear .24s}
+.sheet.open{transform:none;visibility:visible;transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+.sheet .inner{max-width:540px;margin:0 auto}
+.grab{width:44px;height:5px;background:#CFC8B8;border-radius:9px;margin:4px auto 12px}
+.sheet h2{margin:0 0 12px;font-size:21px;color:var(--sapphire)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{min-height:88px;border:1.5px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center;background:#fff;cursor:pointer;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.2}
+.tile .e{font-size:27px;display:block;margin-bottom:6px}
+.tile.on{border-color:var(--teal);background:#E8F3F4;box-shadow:inset 0 0 0 1px var(--teal)}
+.seg{display:flex;background:#ECE7DB;border-radius:14px;padding:4px}
+.seg button{flex:1;min-height:44px;border:0;background:transparent;border-radius:11px;font-weight:800;color:var(--mute);font-size:15px;cursor:pointer}
+.seg button.on{background:#fff;color:var(--sapphire);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.amtwrap{position:relative;margin-top:10px}
+.amount{width:100%;font-size:34px;font-weight:800;text-align:center;padding:14px 56px;border-radius:16px;border:1.5px solid var(--line);background:#fff;color:var(--sapphire);outline:none;min-height:70px}
+.amount:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(26,107,124,.15)}
+.unit{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--mute);font-size:15px}
+.clear{position:absolute;left:8px;top:50%;transform:translateY(-50%);min-height:44px;min-width:44px;border:0;background:transparent;color:var(--mute);font-weight:700;font-size:13px;cursor:pointer;border-radius:10px}
+.conv{display:flex;justify-content:center;margin-top:10px;min-height:32px}
+.conv span{background:var(--sapphire);color:#fff;font-weight:800;border-radius:999px;padding:6px 14px;font-size:15px}
+.conv span.dim{background:transparent;color:var(--mute);font-weight:600}
+.quick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.quick .chip{min-width:64px;font-weight:800;color:var(--teal-dark);border-color:#CFE3E6;background:#F3FAFA}
+
+/* toast */
+.toast{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%) translateY(-160%);background:var(--sapphire);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;transition:transform .25s cubic-bezier(.2,.8,.2,1);z-index:40;max-width:92%;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center;border:1px solid rgba(200,162,74,.6)}
+.toast.show{transform:translateX(-50%)}
+
+footer.foot{text-align:center;color:var(--mute);font-size:12.5px;margin-top:26px;line-height:1.6}
+@media (max-width:360px){.lockup img{height:34px}.hero h1{font-size:24px}.impact .usd{font-size:34px}.tile{font-size:11.5px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="toast" id="toast"></div>
 
-<!-- WELCOME -->
-<section id="v-welcome" class="hidden">
-  <header class="top"><div class="kicker">STEAM AHEAD 2026 · YALA 2026 · Uzbekistan</div><h1>My Uzbekistan Spend</h1></header>
-  <div class="wrap">
-    <div class="card">
-      <p style="margin-top:0"><b>Help us show what our delegations bring to Uzbekistan.</b></p>
-      <p>Each time you buy something here (a souvenir, a taxi, a meal, a ticket), add it in about 10 seconds. You can type the amount in so'm.</p>
-      <p class="muted" style="margin-bottom:0">Your entries are private to the SIMCC Secretariat. Only combined totals across all countries are ever shared.</p>
+<header class="hero">
+  <div class="inner">
+    <div class="lockup" aria-label="Organised by SIMCC, STEAM AHEAD 2026, YALA 2026 and Scholastic Trust Singapore">
+      <img src="assets/logos/simcc.png" alt="SIMCC" width="160" height="160">
+      <div class="sep"></div>
+      <img src="assets/logos/steam-ahead-2026.png" alt="STEAM AHEAD 2026" width="166" height="160">
+      <div class="sep"></div>
+      <img src="assets/logos/yala.png" alt="YALA 2026" width="166" height="160">
+      <div class="sep"></div>
+      <img src="assets/logos/sts.png" alt="Scholastic Trust Singapore" width="160" height="160">
     </div>
-    <div style="margin-top:18px"><button class="btn" onclick="go('join')">Join (1 minute)</button></div>
-    <div style="margin-top:10px"><button class="btn secondary" onclick="go('login')">I already have a login code</button></div>
+    <div class="eyebrow" id="eyebrow">STEAM AHEAD 2026 · YALA 2026 · Uzbekistan</div>
+    <h1 id="hero-title">My Uzbekistan Spend</h1>
+    <p class="sub" id="hero-sub">Log every so'm in seconds. Together we show what our delegations bring to Uzbekistan.</p>
   </div>
-</section>
+</header>
+
+<!-- WELCOME -->
+<section id="v-welcome" class="hidden"><div class="wrap">
+  <div class="card lift">
+    <div class="perks">
+      <div class="perk"><div class="ic">⚡</div><div><b>5 seconds per entry</b><span>Tap a category, tap an amount, done. Type in so'm or dollars.</span></div></div>
+      <div class="perk"><div class="ic">🔔</div><div><b>Gentle reminders</b><span>A nudge at 9am, 2pm and 8pm so nothing gets forgotten.</span></div></div>
+      <div class="perk"><div class="ic">🔒</div><div><b>Private by design</b><span>Your entries stay with the SIMCC Secretariat. Only combined totals are shared.</span></div></div>
+    </div>
+  </div>
+  <div style="margin-top:18px"><button class="btn gold" onclick="go('join')">Join in 30 seconds</button></div>
+  <div style="margin-top:10px"><button class="btn ghost" onclick="go('login')">I have a login code</button></div>
+  <footer class="foot">Singapore International Mastery Contests Centre · Scholastic Trust Singapore</footer>
+</div></section>
 
 <!-- JOIN -->
-<section id="v-join" class="hidden">
-  <header class="top"><div class="kicker">Join</div><h1>Tell us who you are</h1></header>
-  <div class="wrap"><div class="card">
-    <label class="l" for="j-name">Your name</label>
-    <input type="text" id="j-name" maxlength="60" autocomplete="given-name" placeholder="e.g. Nimal P.">
-    <div class="hint">First name and last initial is enough.</div>
+<section id="v-join" class="hidden"><div class="wrap"><div class="card lift">
+  <label class="l" for="j-name" style="margin-top:2px">Your name</label>
+  <input class="input" type="text" id="j-name" maxlength="60" autocomplete="given-name" placeholder="e.g. Nimal P.">
+  <div class="hint">First name and last initial is enough.</div>
 
-    <label class="l" for="j-country">Country / territory of your delegation</label>
-    <select id="j-country"></select>
-    <input type="text" id="j-country-other" class="hidden" style="margin-top:8px" maxlength="60" placeholder="Type your country">
+  <label class="l" for="j-country-q">Country / territory of your delegation</label>
+  <div class="picker" id="picker">
+    <input class="input" type="text" id="j-country-q" placeholder="Search your country…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="j-country-list">
+    <div class="list hidden" id="j-country-list" role="listbox"></div>
+  </div>
+  <input class="input hidden" type="text" id="j-country-other" style="margin-top:8px" maxlength="60" placeholder="Type your country">
 
-    <label class="l">I am a</label>
-    <div class="chips" id="j-role"></div>
+  <label class="l">I am a</label>
+  <div class="chips" id="j-role"></div>
 
-    <div id="j-grade-wrap" class="hidden">
-      <label class="l" for="j-grade">Grade</label>
-      <select id="j-grade"></select>
-    </div>
+  <div id="j-grade-wrap" class="hidden">
+    <label class="l" for="j-grade">Grade</label>
+    <select id="j-grade"></select>
+  </div>
 
-    <label class="l">Are you under 18?</label>
-    <div class="chips" id="j-u18"></div>
-    <div id="j-guardian-wrap" class="hidden notice warn" style="margin-top:10px">
-      <label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="j-guardian" style="margin-top:4px;width:20px;height:20px">
-      <span>My parent, guardian or teacher knows I am using this.</span></label>
-    </div>
+  <label class="l">Are you under 18?</label>
+  <div class="chips" id="j-u18"></div>
+  <div id="j-guardian-wrap" class="hidden" style="margin-top:10px;background:#FBF4E2;border:1px solid #EBD9A8;border-radius:14px;padding:12px 14px">
+    <label style="display:flex;gap:12px;align-items:flex-start;font-size:14.5px;cursor:pointer"><input type="checkbox" id="j-guardian" style="margin-top:2px;width:22px;height:22px;accent-color:var(--teal)">
+    <span>My parent, guardian or teacher knows I am using this.</span></label>
+  </div>
 
-    <label class="l">Event</label>
-    <div class="chips" id="j-event"></div>
+  <label class="l">Event</label>
+  <div class="chips" id="j-event"></div>
 
-    <label class="l">Is this your first visit to Uzbekistan?</label>
-    <div class="chips" id="j-first"></div>
+  <label class="l">First visit to Uzbekistan?</label>
+  <div class="chips" id="j-first"></div>
 
-    <label class="l" for="j-family">Family code <span class="muted" style="font-weight:400">(optional)</span></label>
-    <input type="text" id="j-family" maxlength="30" placeholder="e.g. PERERA-SRILANKA">
-    <div class="hint">If family members join too, use the same code so we know you travelled together.</div>
+  <label class="l" for="j-family">Family code <span class="muted" style="font-weight:500">(optional)</span></label>
+  <input class="input" type="text" id="j-family" maxlength="30" placeholder="e.g. PERERA-SRILANKA">
+  <div class="hint">Family members can use the same code so we know you travelled together.</div>
 
-    <p class="hint" style="margin-top:16px">We store your name, country, role, grade and the amounts you add, and nothing else: no phone, email or photos. Data is used only for combined totals and is deleted after the project ends.</p>
-    <div class="err" id="j-err"></div>
-    <button class="btn" id="j-go" onclick="doJoin()">Create my account</button>
-    <div style="margin-top:10px"><button class="btn secondary" onclick="go('welcome')">Back</button></div>
-  </div></div>
-</section>
+  <p class="hint" style="margin-top:16px">We store your name, country, role, grade and the amounts you add, and nothing else: no phone, email or photos. Data is used only for combined totals and is deleted after the project ends.</p>
+  <div class="err" id="j-err"></div>
+  <button class="btn gold" id="j-go" onclick="doJoin()">Create my pass</button>
+  <div style="margin-top:10px"><button class="btn ghost" onclick="go('welcome')">Back</button></div>
+</div></div></section>
 
 <!-- CODE -->
-<section id="v-code" class="hidden">
-  <header class="top"><div class="kicker">You're in</div><h1>Save your login code</h1></header>
-  <div class="wrap"><div class="card">
-    <p style="margin-top:0">If you change phone or clear your browser, this code brings your entries back. Please take a screenshot now.</p>
-    <div class="code" id="c-code">----</div>
-    <div style="margin-top:16px"><button class="btn" onclick="afterCode()">I've saved it, continue</button></div>
-  </div></div>
-</section>
+<section id="v-code" class="hidden"><div class="wrap">
+  <div class="card lift" style="padding:14px">
+    <div class="pass">
+      <div class="lbl">Delegate pass · Login code</div>
+      <div class="who" id="c-who"></div>
+      <div class="code" id="c-code">----</div>
+      <div class="row">
+        <button class="btn gold" id="c-copy" onclick="copyCode('c')">Copy code</button>
+      </div>
+    </div>
+    <p style="margin:14px 4px 4px;font-size:14.5px">This code brings your entries back on a new phone. It is also saved on this phone under <b>My pass</b>. A screenshot is a good backup.</p>
+  </div>
+  <div style="margin-top:16px"><button class="btn" onclick="loadHome()">Continue</button></div>
+</div></section>
 
 <!-- LOGIN -->
-<section id="v-login" class="hidden">
-  <header class="top"><div class="kicker">Welcome back</div><h1>Enter your login code</h1></header>
-  <div class="wrap"><div class="card">
-    <input type="text" id="l-code" maxlength="9" placeholder="ABCD-2345" style="text-transform:uppercase;font:700 22px ui-monospace,Menlo,monospace;text-align:center;letter-spacing:.08em">
-    <div class="err" id="l-err"></div>
-    <button class="btn" onclick="doLogin()">Continue</button>
-    <div style="margin-top:10px"><button class="btn secondary" onclick="go('welcome')">Back</button></div>
-  </div></div>
-</section>
+<section id="v-login" class="hidden"><div class="wrap"><div class="card lift">
+  <label class="l" for="l-code" style="margin-top:2px">Your login code</label>
+  <input class="input" type="text" id="l-code" maxlength="9" placeholder="ABCD-2345" autocomplete="one-time-code" style="text-transform:uppercase;font:800 24px ui-monospace,Menlo,monospace;text-align:center;letter-spacing:.1em">
+  <div class="err" id="l-err"></div>
+  <button class="btn" onclick="doLogin()">Continue</button>
+  <div style="margin-top:10px"><button class="btn ghost" onclick="go('welcome')">Back</button></div>
+</div></div></section>
 
 <!-- HOME -->
-<section id="v-home" class="hidden">
-  <header class="top">
-    <div class="kicker" id="h-kicker">STEAM AHEAD · YALA 2026</div>
-    <h1 id="h-hi">Hi</h1>
-  </header>
-  <div class="wrap">
-    <div class="card">
-      <div class="muted" style="font-size:14px">You've spent in Uzbekistan</div>
-      <div class="big" id="h-total-uzs">0 so'm</div>
-      <div class="muted" id="h-total-usd">≈ $0</div>
-      <div class="stat"><div><b id="h-today">0</b><span>entries today</span></div><div><b id="h-count">0</b><span>entries in total</span></div></div>
+<section id="v-home" class="hidden"><div class="wrap">
+  <div class="card lift impact">
+    <div class="top">
+      <div><div class="lbl">My Uzbekistan impact</div>
+        <div class="usd" id="h-usd">$0</div>
+        <div class="uzs" id="h-uzs">0 so'm</div></div>
+      <div class="count"><b id="h-count">0</b><span>entries</span></div>
     </div>
-
-    <div class="card hidden" id="h-remind">
-      <b>Get a reminder 3 times a day</b>
-      <p class="muted" style="margin:6px 0 12px;font-size:14px">At about 9am, 2pm and 8pm Tashkent time, so nothing gets forgotten.</p>
-      <div id="h-remind-ios" class="notice warn hidden" style="margin-bottom:12px">On iPhone: tap <b>Share</b> <span aria-hidden="true">⬆️</span> then <b>Add to Home Screen</b>. Open the new <b>UZ Spend</b> icon, then tap the button below.</div>
-      <button class="btn small" id="h-remind-btn" onclick="enablePush()">Turn on reminders</button>
-      <div class="err" id="h-remind-err"></div>
-    </div>
-    <div class="notice hidden" id="h-remind-on" style="margin-top:14px">🔔 Reminders are on. <a href="#" onclick="testPush();return false">Send me a test</a></div>
-
-    <div class="list" id="h-list"></div>
-    <p class="hint" style="text-align:center;margin-top:24px">Add only what <b>you</b> paid. If a parent paid for the whole family's dinner, the parent adds it.<br><br>
-    <a href="#" onclick="signOut();return false">Sign out</a></p>
+    <div class="badges" id="h-badges"></div>
+    <div class="mini"><span class="muted" id="h-today">Nothing logged today yet</span><a href="#" onclick="openPass();return false">🎫 My pass</a></div>
   </div>
-  <button class="btn fab" onclick="openAdd()">+ Add spending</button>
+
+  <div class="card remind hidden" id="h-remind">
+    <h3>🔔 Never forget a spend</h3>
+    <div class="muted" style="font-size:14px;margin-top:4px">We'll send a friendly reminder three times a day.</div>
+    <div class="times"><span>9:00<small>morning</small></span><span>14:00<small>afternoon</small></span><span>20:00<small>evening</small></span></div>
+    <div id="h-ios" class="hidden">
+      <div class="steps">
+        <div class="step"><div class="n">1</div><div>Tap <b>Share</b> <span aria-hidden="true">⬆️</span> at the bottom of Safari</div></div>
+        <div class="step"><div class="n">2</div><div>Choose <b>Add to Home Screen</b>, then open <b>UZ Spend</b> from your home screen</div></div>
+      </div>
+    </div>
+    <button class="btn" id="h-remind-btn" onclick="enablePush()">Turn on reminders</button>
+    <div class="err" id="h-remind-err"></div>
+  </div>
+  <div class="on-note hidden" id="h-remind-on"><span style="font-size:20px">✅</span><div style="flex:1">Reminders are on: 9:00, 14:00 and 20:00.</div><a href="#" onclick="testPush();return false">Test</a></div>
+
+  <div id="h-list"></div>
+  <p class="hint" style="text-align:center;margin-top:22px">Add only what <b>you</b> paid. If a parent paid for the whole family's dinner, the parent adds it.</p>
+  <footer class="foot">SIMCC · STEAM AHEAD 2026 · YALA 2026 · Scholastic Trust Singapore<br><a href="#" onclick="signOut();return false" style="font-weight:500">Sign out</a></footer>
+</div>
+<button class="btn gold fab" onclick="openAdd()">＋ Add spending</button>
 </section>
 
 <!-- ADD SHEET -->
-<div class="sheet-bg" id="sheet-bg" onclick="closeAdd()"></div>
-<div class="sheet" id="sheet"><div class="inner">
+<div class="sheet-bg" id="sheet-bg" onclick="closeSheets()"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Add spending"><div class="inner">
   <div class="grab"></div>
-  <h2 style="margin:4px 0 12px;font-size:20px">Add spending</h2>
+  <h2>Add spending</h2>
   <div class="tiles" id="a-cat"></div>
   <label class="l">Amount</label>
-  <div class="seg" id="a-cur"><button data-v="UZS" class="on">so'm</button><button data-v="USD">US$</button></div>
-  <input type="text" id="a-amount" class="amount" inputmode="decimal" placeholder="0" autocomplete="off" style="margin-top:8px">
-  <div class="hint" id="a-conv" style="text-align:center">&nbsp;</div>
-  <div class="chips" id="a-quick" style="justify-content:center;margin-top:6px"></div>
+  <div class="seg" id="a-cur"><button type="button" data-v="UZS">UZS (so'm)</button><button type="button" data-v="USD">USD ($)</button></div>
+  <div class="amtwrap">
+    <button type="button" class="clear" onclick="clearAmt()" aria-label="Clear amount">Clear</button>
+    <input type="text" id="a-amount" class="amount" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Amount">
+    <span class="unit" id="a-unit">so'm</span>
+  </div>
+  <div class="conv" id="a-conv"></div>
+  <div class="quick" id="a-quick"></div>
   <label class="l">Where</label>
   <div class="chips" id="a-city"></div>
   <label class="l">When</label>
   <div class="chips" id="a-when"></div>
-  <input type="date" id="a-date" class="hidden" style="margin-top:8px" min="2026-11-20" max="2027-01-05">
-  <label class="l" for="a-note">Note <span class="muted" style="font-weight:400">(optional)</span></label>
-  <input type="text" id="a-note" maxlength="140" placeholder="e.g. suzani at Registan">
+  <input class="input hidden" type="date" id="a-date" style="margin-top:8px" min="2026-11-20" max="2027-01-05">
+  <label class="l" for="a-note">Note <span class="muted" style="font-weight:500">(optional)</span></label>
+  <input class="input" type="text" id="a-note" maxlength="140" placeholder="e.g. suzani at Registan">
   <div class="err" id="a-err"></div>
-  <button class="btn" id="a-save" onclick="saveAdd()">Save</button>
-  <div style="margin-top:10px"><button class="btn secondary" onclick="closeAdd()">Cancel</button></div>
+  <button class="btn gold" id="a-save" onclick="saveAdd()">Save</button>
+  <div style="margin-top:10px"><button class="btn ghost" onclick="closeSheets()">Cancel</button></div>
+</div></div>
+
+<!-- PASS SHEET -->
+<div class="sheet" id="pass-sheet" role="dialog" aria-modal="true" aria-label="My pass"><div class="inner">
+  <div class="grab"></div>
+  <h2>My pass</h2>
+  <div id="p-has" class="pass">
+    <div class="lbl">Delegate pass · Login code</div>
+    <div class="who" id="p-who"></div>
+    <div class="code" id="p-code">----</div>
+    <div class="row"><button class="btn gold" id="p-copy" onclick="copyCode('p')">Copy code</button></div>
+  </div>
+  <div id="p-none" class="card" style="margin-top:0">
+    <b style="color:var(--sapphire)">Keep your code on this phone</b>
+    <p class="muted" style="font-size:14px;margin:6px 0 10px">Your login code was shown when you joined. If you have it, type it here and we'll keep it in My pass.</p>
+    <input class="input" type="text" id="p-input" maxlength="9" placeholder="ABCD-2345" style="text-transform:uppercase;font:800 22px ui-monospace,Menlo,monospace;text-align:center;letter-spacing:.1em">
+    <div class="err" id="p-err"></div>
+    <button class="btn" onclick="savePassCode()">Save to My pass</button>
+  </div>
+  <div style="margin-top:12px"><button class="btn ghost" onclick="closeSheets()">Close</button></div>
 </div></div>
 
 <script>
 const SB = 'https://hdkztvkdoehnvuwvbnfm.supabase.co';
 const KEY = 'sb_publishable_TatezlsEtxRr1yaIMOcn3g_9a5xQ8Oc';
-const CATS = [['shopping','🛍️','Shopping & souvenirs'],['food','🍽️','Food & cafés'],['transport','🚕','Taxi & transport'],['hotel','🏨','Extra hotel nights'],['sightseeing','🎟️','Tickets & tours'],['other','📱','SIM & other']];
-const CITIES = ['Tashkent','Samarkand','Bukhara','Khiva','Chimgan / Amirsoy','Shahrisabz','Fergana Valley','Other'];
-const COUNTRIES = ['Sri Lanka','India','Pakistan','Bangladesh','Nepal','Malaysia','Singapore','Indonesia','Thailand','Vietnam','Cambodia','Philippines','Myanmar','China','Hong Kong','Macau','Taiwan','Mongolia','Japan','South Korea','Kazakhstan','Kyrgyzstan','Tajikistan','Turkmenistan','Türkiye','United Arab Emirates','Saudi Arabia','Qatar','Oman','Bahrain','Kuwait','Iran','Egypt','Nigeria','Ghana','Kenya','South Africa','Australia','New Zealand','United Kingdom','Germany','France','United States','Canada','Mexico','Brazil'];
-const ROLES = [['student','Student'],['parent','Parent / guardian'],['sibling','Brother / sister'],['teacher','Teacher / chaperone'],['country_partner','Country Partner'],['other','Other family / companion']];
+// Category values are fixed in the database; only labels and order changed.
+const CATS = [['food','🍽️','Dining & Cafés'],['shopping','🛍️','Shopping & Souvenirs'],['transport','🚕','Local Transport / Yandex'],['sightseeing','🏛️','Tours & Attractions'],['hotel','🏨','Extra Hotel Nights'],['other','📱','SIM & Misc']];
+const CITIES = ['Tashkent','Samarkand','Bukhara','Khiva','Chimgan / Amirsoy','Other'];
+const BADGE_CITIES = ['Tashkent','Samarkand','Bukhara','Khiva','Chimgan / Amirsoy'];
+const COUNTRIES = [['Sri Lanka','LK'],['India','IN'],['Pakistan','PK'],['Bangladesh','BD'],['Nepal','NP'],['Bhutan','BT'],['Maldives','MV'],['Malaysia','MY'],['Singapore','SG'],['Indonesia','ID'],['Thailand','TH'],['Vietnam','VN'],['Cambodia','KH'],['Laos','LA'],['Philippines','PH'],['Myanmar','MM'],['Brunei','BN'],['Timor-Leste','TL'],['China','CN'],['Hong Kong','HK'],['Macau','MO'],['Taiwan','TW'],['Mongolia','MN'],['Japan','JP'],['South Korea','KR'],['Kazakhstan','KZ'],['Kyrgyzstan','KG'],['Tajikistan','TJ'],['Turkmenistan','TM'],['Azerbaijan','AZ'],['Georgia','GE'],['Armenia','AM'],['Türkiye','TR'],['United Arab Emirates','AE'],['Saudi Arabia','SA'],['Qatar','QA'],['Oman','OM'],['Bahrain','BH'],['Kuwait','KW'],['Jordan','JO'],['Iran','IR'],['Egypt','EG'],['Morocco','MA'],['Nigeria','NG'],['Ghana','GH'],['Kenya','KE'],['Uganda','UG'],['Tanzania','TZ'],['Ethiopia','ET'],['South Africa','ZA'],['Zimbabwe','ZW'],['Australia','AU'],['New Zealand','NZ'],['United Kingdom','GB'],['Ireland','IE'],['Germany','DE'],['France','FR'],['Netherlands','NL'],['Italy','IT'],['Spain','ES'],['Poland','PL'],['Romania','RO'],['Bulgaria','BG'],['Lithuania','LT'],['Ukraine','UA'],['Russia','RU'],['United States','US'],['Canada','CA'],['Mexico','MX'],['Brazil','BR'],['Argentina','AR'],['Chile','CL'],['Colombia','CO'],['Peru','PE']];
+const flag = cc => cc.toUpperCase().replace(/./g, c => String.fromCodePoint(127397 + c.charCodeAt(0)));
+const ROLES = [['student','Student'],['parent','Parent / guardian'],['sibling','Brother / sister'],['teacher','Teacher / chaperone'],['country_partner','Country Partner'],['other','Other companion']];
 const GRADES = ['Pre-school','Grade 1','Grade 2','Grade 3','Grade 4','Grade 5','Grade 6','Grade 7','Grade 8','Grade 9','Grade 10','Grade 11','Grade 12','Grade 13 / A-Level','University'];
-let S = {token: localStorage.getItem('uzs_token'), me: null, cat: 'shopping', cur: 'UZS', city: localStorage.getItem('uzs_city') || 'Tashkent', when: 'today'};
-let J = {role: null, u18: null, event: null, first: null};
+const QUICK = {UZS: [20000, 50000, 100000, 250000, 500000], USD: [5, 10, 20, 50]};
+const LS = {get: k => { try { return localStorage.getItem(k) } catch (e) { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} }, del: k => { try { localStorage.removeItem(k) } catch (e) {} }};
+let S = {token: LS.get('uzs_token'), me: null, cat: LS.get('uzs_cat') || 'food', cur: LS.get('uzs_cur') === 'USD' ? 'USD' : 'UZS', city: LS.get('uzs_city') || 'Tashkent', when: 'today'};
+if (!CITIES.includes(S.city)) S.city = 'Other';
+let J = {role: null, u18: null, event: null, first: null, country: ''};
 
 const $ = id => document.getElementById(id);
 async function rpc(fn, args) {
@@ -224,34 +372,62 @@ async function rpc(fn, args) {
   if (!r.ok) { const m = (d && d.message) || 'Something went wrong. Please try again.'; throw new Error(m) }
   return d;
 }
-function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200) }
-function go(v) { ['welcome','join','code','login','home'].forEach(x => $('v-' + x).classList.toggle('hidden', x !== v)); window.scrollTo(0, 0) }
+function toast(m, icon) { const t = $('toast'); t.innerHTML = ''; if (icon) { const s = document.createElement('span'); s.textContent = icon; t.appendChild(s) } t.appendChild(document.createTextNode(m)); t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2400) }
+const HERO = {welcome: ['My Uzbekistan Spend', "Log every so'm in seconds. Together we show what our delegations bring to Uzbekistan."], join: ['Create your delegate pass', 'One minute, once. Then every spend takes five seconds.'], code: ["You're in! 🎉", 'Save your login code. It brings your entries back on any phone.'], login: ['Welcome back', 'Enter the login code from your delegate pass.']};
+function go(v) {
+  ['welcome','join','code','login','home'].forEach(x => $('v-' + x).classList.toggle('hidden', x !== v));
+  if (HERO[v]) { $('hero-title').textContent = HERO[v][0]; $('hero-sub').textContent = HERO[v][1]; $('hero-sub').classList.remove('hidden') }
+  window.scrollTo(0, 0);
+}
 const fmt = n => Math.round(Number(n)).toLocaleString('en-US');
 const usd = n => '$' + Number(n).toLocaleString('en-US', {minimumFractionDigits: 0, maximumFractionDigits: 2});
+const usd2 = n => '$' + Number(n).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const shortUZS = n => n >= 1000000 ? (n / 1000000) + 'M' : (n / 1000) + 'k';
 function tashkentToday() { return new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Tashkent'}).format(new Date()) }
-function chips(el, items, get, set) {
+function chips(el, items, get, set, cls) {
   el.innerHTML = '';
-  items.forEach(([v, label]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (get() === v ? ' on' : ''); b.textContent = label;
-    b.onclick = () => { set(v); chips(el, items, get, set) }; el.appendChild(b) });
+  items.forEach(([v, label]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (cls ? ' ' + cls : '') + (get() === v ? ' on' : ''); b.textContent = label; b.setAttribute('aria-pressed', get() === v);
+    b.onclick = () => { set(v); chips(el, items, get, set, cls) }; el.appendChild(b) });
 }
 
-// ---- join
+// ---------- country picker ----------
+function renderCountryList(q) {
+  const L = $('j-country-list'); q = (q || '').trim().toLowerCase();
+  const rows = COUNTRIES.filter(([n]) => !q || n.toLowerCase().includes(q));
+  L.innerHTML = '';
+  rows.forEach(([n, cc]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.setAttribute('role', 'option');
+    b.innerHTML = `<span class="flag">${flag(cc)}</span><span></span>`; b.lastChild.textContent = n;
+    b.onmousedown = e => e.preventDefault(); b.onclick = () => pickCountry(n, cc); L.appendChild(b) });
+  const o = document.createElement('button'); o.type = 'button'; o.className = 'opt'; o.innerHTML = '<span class="flag">🌐</span><span>Other (type it)</span>';
+  o.onmousedown = e => e.preventDefault(); o.onclick = () => pickCountry('__other'); L.appendChild(o);
+  L.classList.remove('hidden'); $('j-country-q').setAttribute('aria-expanded', 'true');
+}
+function pickCountry(n, cc) {
+  const q = $('j-country-q'), L = $('j-country-list');
+  if (n === '__other') { J.country = '__other'; q.value = '🌐  Other'; $('j-country-other').classList.remove('hidden'); setTimeout(() => $('j-country-other').focus(), 50) }
+  else { J.country = n; q.value = flag(cc) + '  ' + n; $('j-country-other').classList.add('hidden') }
+  L.classList.add('hidden'); q.setAttribute('aria-expanded', 'false');
+}
 function buildJoin() {
-  $('j-country').innerHTML = '<option value="">Choose…</option>' + COUNTRIES.map(c => `<option>${c}</option>`).join('') + '<option value="__other">Other…</option>';
-  $('j-country').onchange = () => $('j-country-other').classList.toggle('hidden', $('j-country').value !== '__other');
+  const q = $('j-country-q');
+  q.addEventListener('focus', () => { q.select(); renderCountryList('') });
+  q.addEventListener('input', () => { J.country = ''; renderCountryList(q.value.replace(/^[^\w]+/, '')) });
+  q.addEventListener('blur', () => setTimeout(() => $('j-country-list').classList.add('hidden'), 120));
+  q.addEventListener('keydown', e => { if (e.key === 'Enter') { const first = $('j-country-list').querySelector('.opt'); if (first) first.click(); e.preventDefault() } });
   $('j-grade').innerHTML = '<option value="">Choose…</option>' + GRADES.map(g => `<option>${g}</option>`).join('');
   chips($('j-role'), ROLES, () => J.role, v => { J.role = v; $('j-grade-wrap').classList.toggle('hidden', !(v === 'student' || v === 'sibling')); if (v === 'student' && J.u18 === null) { J.u18 = true; renderU18() } });
   renderU18();
   chips($('j-event'), [['STEAM AHEAD 2026','STEAM AHEAD'],['YALA 2026','YALA'],['Both','Both']], () => J.event, v => J.event = v);
-  chips($('j-first'), [[true,'Yes, first time'],[false,'No, been before']], () => J.first, v => J.first = v);
+  chips($('j-first'), [[true,'Yes, first time'],[false,'Been before']], () => J.first, v => J.first = v);
 }
 function renderU18() { chips($('j-u18'), [[true,'Yes'],[false,'No']], () => J.u18, v => { J.u18 = v; $('j-guardian-wrap').classList.toggle('hidden', !v) }); $('j-guardian-wrap').classList.toggle('hidden', !J.u18) }
+
 async function doJoin() {
-  const country = $('j-country').value === '__other' ? $('j-country-other').value.trim() : $('j-country').value;
+  const country = J.country === '__other' ? $('j-country-other').value.trim() : J.country;
   const name = $('j-name').value.trim(), grade = $('j-grade').value;
   const err = $('j-err'); err.textContent = '';
   if (!name) return err.textContent = 'Please enter your name.';
-  if (!country) return err.textContent = 'Please choose your country.';
+  if (!country) return err.textContent = 'Please choose your country from the list.';
   if (!J.role) return err.textContent = 'Please choose who you are.';
   if (J.role === 'student' && !grade) return err.textContent = 'Please choose your grade.';
   if (J.u18 === null) return err.textContent = 'Please tell us if you are under 18.';
@@ -260,76 +436,116 @@ async function doJoin() {
   try {
     const r = await rpc('register', {p_name: name, p_country: country, p_role: J.role, p_grade: grade || null, p_under18: J.u18, p_guardian_ok: J.u18 ? true : null,
       p_events: J.event, p_family_code: $('j-family').value.trim() || null, p_first_visit: J.first});
-    S.token = r.token; localStorage.setItem('uzs_token', r.token);
-    $('c-code').textContent = r.login_code; go('code');
+    S.token = r.token; LS.set('uzs_token', r.token); LS.set('uzs_code', r.login_code);
+    $('c-code').textContent = r.login_code; $('c-who').textContent = name + ' · ' + country; resetCopy('c'); go('code');
   } catch (e) { err.textContent = e.message } finally { $('j-go').disabled = false }
 }
-function afterCode() { loadHome() }
 async function doLogin() {
-  const e = $('l-err'); e.textContent = '';
-  try { const r = await rpc('login_with_code', {p_code: $('l-code').value}); S.token = r.token; localStorage.setItem('uzs_token', r.token); loadHome() }
+  const e = $('l-err'); e.textContent = ''; const code = $('l-code').value.trim().toUpperCase();
+  try { const r = await rpc('login_with_code', {p_code: code}); S.token = r.token; LS.set('uzs_token', r.token); LS.set('uzs_code', code); loadHome() }
   catch (x) { e.textContent = x.message }
 }
-function signOut() { if (!confirm('Sign out on this device? You will need your login code to come back.')) return; localStorage.removeItem('uzs_token'); S.token = null; go('welcome') }
+function signOut() { if (!confirm('Sign out on this device? You will need your login code to come back.')) return; LS.del('uzs_token'); LS.del('uzs_code'); S.token = null; go('welcome') }
 
-// ---- home
+// ---------- copy code ----------
+function resetCopy(p) { const b = $(p + '-copy'); b.textContent = 'Copy code'; b.classList.add('gold'); b.classList.remove('ghost') }
+async function copyCode(p) {
+  const code = $(p + '-code').textContent.trim(); let ok = false;
+  try { await navigator.clipboard.writeText(code); ok = true } catch (e) {
+    const ta = document.createElement('textarea'); ta.value = code; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand('copy') } catch (x) {} document.body.removeChild(ta);
+  }
+  const b = $(p + '-copy'); b.textContent = ok ? '✓ Copied' : 'Press and hold the code to copy'; if (ok) toast('Login code copied', '✓');
+  clearTimeout(b._h); b._h = setTimeout(() => resetCopy(p), 2500);
+}
+function openPass() {
+  const code = LS.get('uzs_code');
+  $('p-has').classList.toggle('hidden', !code); $('p-none').classList.toggle('hidden', !!code);
+  if (code) { $('p-code').textContent = code; $('p-who').textContent = S.me ? S.me.name + ' · ' + S.me.country : ''; resetCopy('p') }
+  $('p-err').textContent = ''; $('p-input').value = '';
+  openSheet('pass-sheet');
+}
+async function savePassCode() {
+  const code = $('p-input').value.trim().toUpperCase(), e = $('p-err'); e.textContent = '';
+  if (!/^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)) return e.textContent = 'Codes look like ABCD-2345.';
+  try { const r = await rpc('login_with_code', {p_code: code}); const m = await rpc('me', {p_token: r.token});
+    if (!S.me || m.name !== S.me.name || m.country !== S.me.country) return e.textContent = 'That code belongs to a different account.';
+    LS.set('uzs_code', code); openPass(); toast('Saved to My pass', '🎫') } catch (x) { e.textContent = x.message }
+}
+
+// ---------- home ----------
 async function loadHome() {
-  try { S.me = await rpc('me', {p_token: S.token}) } catch (e) { if (/not_signed_in/.test(e.message)) { localStorage.removeItem('uzs_token'); S.token = null; return go('welcome') } toast('No connection. Pull to refresh.'); return }
+  try { S.me = await rpc('me', {p_token: S.token}) } catch (e) { if (/not_signed_in/.test(e.message)) { LS.del('uzs_token'); S.token = null; return go('welcome') } toast('No connection. Please try again.', '⚠️'); return }
   renderHome(); go('home');
   if (new URLSearchParams(location.search).get('add') === '1') { history.replaceState(null, '', location.pathname); openAdd() }
 }
 function renderHome() {
-  const m = S.me; const first = m.name.split(' ')[0];
-  $('h-hi').textContent = `Hi ${first} 👋`;
-  $('h-kicker').textContent = `${m.country} · STEAM AHEAD · YALA 2026`;
-  $('h-total-uzs').textContent = fmt(m.total_uzs) + " so'm";
-  $('h-total-usd').textContent = '≈ ' + usd(m.total_usd);
-  $('h-today').textContent = m.today_count; $('h-count').textContent = m.entries.length;
-  const pushOk = 'serviceWorker' in navigator && 'PushManager' in window;
-  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const m = S.me, first = m.name.split(' ')[0];
+  $('hero-title').textContent = `Hi ${first} 👋`; $('hero-sub').classList.add('hidden');
+  $('eyebrow').textContent = `${m.country} · STEAM AHEAD · YALA 2026`;
+  $('h-usd').textContent = usd(Math.round(m.total_usd)); $('h-uzs').textContent = '≈ ' + fmt(m.total_uzs) + " so'm";
+  $('h-count').textContent = m.entries.length;
+  $('h-today').textContent = m.today_count ? `${m.today_count} logged today. Great going!` : 'Nothing logged today yet';
+  const seen = new Set(m.entries.map(e => e.city));
+  $('h-badges').innerHTML = BADGE_CITIES.map(c => `<span class="badge${seen.has(c) ? ' on' : ''}">${seen.has(c) ? '✓ ' : ''}${c}</span>`).join('');
+  const pushOk = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   $('h-remind').classList.toggle('hidden', !!m.has_push);
   $('h-remind-on').classList.toggle('hidden', !m.has_push);
-  $('h-remind-ios').classList.toggle('hidden', !(ios && !standalone));
+  $('h-ios').classList.toggle('hidden', !(ios && !standalone));
   $('h-remind-btn').classList.toggle('hidden', !pushOk || (ios && !standalone));
   const L = $('h-list'); L.innerHTML = '';
-  if (!m.entries.length) { L.innerHTML = '<div class="card" style="text-align:center"><div style="font-size:34px">🧾</div><b>Nothing added yet</b><p class="muted" style="margin:6px 0 0">Tap <b>+ Add spending</b> below. Even a coffee counts.</p></div>'; return }
+  if (!m.entries.length) { L.innerHTML = '<div class="card empty"><div class="big">🧾</div><b style="color:var(--sapphire)">Your first spend is two taps away</b><p class="muted" style="margin:6px 0 0;font-size:14.5px">Tap <b>Add spending</b> below. Even a coffee counts.</p></div>'; return }
   let day = '';
   m.entries.forEach(e => {
     if (e.spent_on !== day) { day = e.spent_on; const d = document.createElement('div'); d.className = 'day';
-      d.textContent = day === tashkentToday() ? 'Today' : new Date(day + 'T12:00').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'}); L.appendChild(d) }
+      d.textContent = day === tashkentToday() ? 'Today' : new Date(day + 'T12:00').toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'short'}); L.appendChild(d) }
     const c = CATS.find(x => x[0] === e.category) || CATS[5];
     const el = document.createElement('div'); el.className = 'item';
-    el.innerHTML = `<div class="e">${c[1]}</div><div class="t"><b></b><span></span></div><div class="a"></div><button class="x" aria-label="Delete">×</button>`;
+    el.innerHTML = `<div class="e">${c[1]}</div><div class="t"><b></b><span></span></div><div class="a"></div><button class="x" aria-label="Delete entry">×</button>`;
     el.querySelector('.t b').textContent = c[2];
     el.querySelector('.t span').textContent = e.city + (e.note ? ' · ' + e.note : '');
-    el.querySelector('.a').innerHTML = (e.currency === 'UZS' ? fmt(e.amount) + " so'm" : usd(e.amount)) + `<small>${e.currency === 'UZS' ? '≈ ' + usd(e.usd) : ''}</small>`;
-    el.querySelector('.x').onclick = async () => { if (!confirm('Delete this entry?')) return; try { await rpc('delete_expense', {p_token: S.token, p_id: e.id}); toast('Deleted'); loadHome() } catch (x) { toast(x.message) } };
+    el.querySelector('.a').innerHTML = (e.currency === 'UZS' ? fmt(e.amount) + " so'm" : usd(e.amount)) + `<small>${e.currency === 'UZS' ? '≈ ' + usd2(e.usd) : ''}</small>`;
+    el.querySelector('.x').onclick = async () => { if (!confirm('Delete this entry?')) return; try { await rpc('delete_expense', {p_token: S.token, p_id: e.id}); toast('Entry deleted', '🗑️'); loadHome() } catch (x) { toast(x.message, '⚠️') } };
     L.appendChild(el);
   });
 }
 
-// ---- add
-function openAdd() {
-  S.cat = S.cat || 'shopping'; $('a-amount').value = ''; $('a-note').value = ''; $('a-err').textContent = ''; S.when = 'today'; $('a-date').classList.add('hidden');
-  renderAdd(); $('sheet-bg').style.display = 'block'; requestAnimationFrame(() => $('sheet').classList.add('open')); setTimeout(() => $('a-amount').focus(), 250);
-}
-function closeAdd() { $('sheet').classList.remove('open'); setTimeout(() => $('sheet-bg').style.display = 'none', 200) }
+// ---------- sheets ----------
+function openSheet(id) { $('sheet-bg').style.display = 'block'; requestAnimationFrame(() => $(id).classList.add('open')) }
+function closeSheets() { ['sheet','pass-sheet'].forEach(id => $(id).classList.remove('open')); setTimeout(() => $('sheet-bg').style.display = 'none', 220) }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheets() });
+
+// ---------- add ----------
+function openAdd() { $('a-amount').value = ''; $('a-note').value = ''; $('a-err').textContent = ''; S.when = 'today'; $('a-date').classList.add('hidden'); renderAdd(); openSheet('sheet') }
 function renderAdd() {
   const T = $('a-cat'); T.innerHTML = '';
-  CATS.forEach(([v, e, l]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tile' + (S.cat === v ? ' on' : ''); b.innerHTML = `<span class="e">${e}</span>${l}`; b.onclick = () => { S.cat = v; renderAdd() }; T.appendChild(b) });
-  [...$('a-cur').children].forEach(b => { b.classList.toggle('on', b.dataset.v === S.cur); b.onclick = () => { S.cur = b.dataset.v; renderAdd(); conv() } });
+  CATS.forEach(([v, e, l]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tile' + (S.cat === v ? ' on' : ''); b.setAttribute('aria-pressed', S.cat === v);
+    b.innerHTML = `<span class="e">${e}</span>${l}`; b.onclick = () => { S.cat = v; LS.set('uzs_cat', v); renderAdd() }; T.appendChild(b) });
+  [...$('a-cur').children].forEach(b => { b.classList.toggle('on', b.dataset.v === S.cur); b.onclick = () => { if (S.cur !== b.dataset.v) { S.cur = b.dataset.v; LS.set('uzs_cur', S.cur); $('a-amount').value = '' } renderAdd() } });
+  $('a-unit').textContent = S.cur === 'UZS' ? "so'm" : 'USD';
   const Q = $('a-quick'); Q.innerHTML = '';
-  (S.cur === 'UZS' ? [10000, 20000, 50000, 100000] : [5, 10, 20, 50]).forEach(n => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
-    b.textContent = '+' + (S.cur === 'UZS' ? fmt(n) : '$' + n); b.onclick = () => { const cur = parseAmt(); $('a-amount').value = fmtInput((cur || 0) + n); conv() }; Q.appendChild(b) });
-  chips($('a-city'), CITIES.map(c => [c, c]), () => S.city, v => { S.city = v; localStorage.setItem('uzs_city', v) });
+  QUICK[S.cur].forEach(n => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
+    b.textContent = S.cur === 'UZS' ? '+' + shortUZS(n) : '+$' + n; b.onclick = () => { $('a-amount').value = fmtInput(parseAmt() + n); conv() }; Q.appendChild(b) });
+  chips($('a-city'), CITIES.map(c => [c, c]), () => S.city, v => { S.city = v; LS.set('uzs_city', v) });
   chips($('a-when'), [['today','Today'],['yesterday','Yesterday'],['other','Other day']], () => S.when, v => { S.when = v; $('a-date').classList.toggle('hidden', v !== 'other') });
   conv();
 }
-function parseAmt() { const v = $('a-amount').value.replace(/[^0-9.]/g, ''); return v ? Number(v) : 0 }
-function fmtInput(n) { return S.cur === 'UZS' ? fmt(n) : String(n) }
-function conv() { const n = parseAmt(), r = (S.me && S.me.rate) || 12000;
-  $('a-conv').textContent = !n ? ' ' : (S.cur === 'UZS' ? '≈ ' + usd(Math.round(n / r * 100) / 100) : '≈ ' + fmt(n * r) + " so'm") }
-$('a-amount').addEventListener('input', () => { if (S.cur === 'UZS') { const n = parseAmt(); $('a-amount').value = n ? fmt(n) : '' } conv() });
+function parseAmt() { const v = $('a-amount').value.replace(/[^0-9.]/g, ''); const n = v ? Number(v) : 0; return isFinite(n) ? n : 0 }
+function fmtInput(n) { return S.cur === 'UZS' ? fmt(n) : String(Math.round(n * 100) / 100) }
+function clearAmt() { $('a-amount').value = ''; conv(); $('a-amount').focus() }
+function conv() {
+  const n = parseAmt(), r = (S.me && S.me.rate) || 12000, el = $('a-conv');
+  if (!n) { el.innerHTML = `<span class="dim">${S.cur === 'UZS' ? 'Type or tap an amount in so\'m' : 'Type or tap an amount in dollars'}</span>`; return }
+  el.innerHTML = `<span>${S.cur === 'UZS' ? '≈ ' + usd2(n / r) + ' USD' : '≈ ' + fmt(n * r) + " so'm"}</span>`;
+}
+$('a-amount').addEventListener('input', () => {
+  const el = $('a-amount');
+  if (S.cur === 'UZS') { const n = parseAmt(); el.value = n ? fmt(n) : '' }
+  else { let v = el.value.replace(/[^0-9.]/g, ''); const i = v.indexOf('.'); if (i >= 0) v = v.slice(0, i + 1) + v.slice(i + 1).replace(/\./g, '').slice(0, 2); el.value = v }
+  conv();
+});
 async function saveAdd() {
   const n = parseAmt(), err = $('a-err'); err.textContent = '';
   if (!n || n <= 0) return err.textContent = 'Please enter an amount.';
@@ -341,11 +557,11 @@ async function saveAdd() {
   if (S.when === 'other') { d = $('a-date').value; if (!d) return err.textContent = 'Please pick the date.' }
   $('a-save').disabled = true;
   try { await rpc('add_expense', {p_token: S.token, p_category: S.cat, p_amount: n, p_currency: S.cur, p_city: S.city, p_spent_on: d, p_note: $('a-note').value.trim() || null});
-    closeAdd(); toast('Saved ✓'); loadHome() }
+    closeSheets(); const label = (CATS.find(c => c[0] === S.cat) || CATS[5])[2]; toast(`Saved: ${S.cur === 'UZS' ? fmt(n) + " so'm" : usd(n)} · ${label}`, '✓'); loadHome() }
   catch (e) { err.textContent = e.message } finally { $('a-save').disabled = false }
 }
 
-// ---- push
+// ---------- reminders ----------
 function b64ToU8(s) { const p = '='.repeat((4 - s.length % 4) % 4); const b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from([...b].map(c => c.charCodeAt(0))) }
 async function enablePush() {
   const err = $('h-remind-err'); err.textContent = '';
@@ -359,12 +575,12 @@ async function enablePush() {
     const j = sub.toJSON();
     await rpc('save_push', {p_token: S.token, p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth});
     await rpc('request_test_push', {p_token: S.token});
-    toast('Reminders on 🔔'); loadHome();
+    toast('Reminders on', '🔔'); loadHome();
   } catch (e) { err.textContent = 'Could not turn on reminders on this device. ' + (e.message || '') }
 }
-async function testPush() { try { const ok = await rpc('request_test_push', {p_token: S.token}); toast(ok ? 'Test sent. It should arrive in a few seconds.' : 'Please wait a minute and try again.') } catch (e) { toast(e.message) } }
+async function testPush() { try { const ok = await rpc('request_test_push', {p_token: S.token}); toast(ok ? 'Test sent. It arrives in a few seconds.' : 'Please wait a minute and try again.', '🔔') } catch (e) { toast(e.message, '⚠️') } }
 
-// ---- boot
+// ---------- boot ----------
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 buildJoin();
 if (S.token) loadHome(); else go('welcome');
