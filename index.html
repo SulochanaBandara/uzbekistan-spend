@@ -158,6 +158,11 @@ a{color:var(--teal);font-weight:600}
 .toast{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%) translateY(-160%);background:var(--sapphire);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;transition:transform .25s cubic-bezier(.2,.8,.2,1);z-index:40;max-width:92%;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center;border:1px solid rgba(200,162,74,.6)}
 .toast.show{transform:translateX(-50%)}
 
+.gwrap{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin-top:18px}
+.gbtn{display:flex;justify-content:center;min-height:44px}
+.or{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13px;font-weight:600}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.gbanner{display:flex;gap:10px;align-items:center;background:#EAF5F1;border:1px solid #B9DDD0;border-radius:14px;padding:12px 14px;font-size:14.5px;font-weight:600;color:#145A45;margin-bottom:6px}
 footer.foot{text-align:center;color:var(--mute);font-size:12.5px;margin-top:26px;line-height:1.6}
 @media (max-width:360px){.lockup img{height:34px}.hero h1{font-size:24px}.impact .usd{font-size:34px}.tile{font-size:11.5px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -192,13 +197,15 @@ footer.foot{text-align:center;color:var(--mute);font-size:12.5px;margin-top:26px
       <div class="perk"><div class="ic">🔒</div><div><b>Private by design</b><span>Your entries stay with the SIMCC Secretariat. Only combined totals are shared.</span></div></div>
     </div>
   </div>
-  <div style="margin-top:18px"><button class="btn gold" onclick="go('join')">Join in 30 seconds</button></div>
+  <div class="gwrap hidden" id="g-welcome"><div class="gbtn" id="g-btn-welcome"></div><div class="or">or</div></div>
+  <div style="margin-top:18px" id="w-join"><button class="btn gold" onclick="go('join')">Join in 30 seconds</button></div>
   <div style="margin-top:10px"><button class="btn ghost" onclick="go('login')">I have a login code</button></div>
   <footer class="foot">Singapore International Mastery Contests Centre · Scholastic Trust Singapore</footer>
 </div></section>
 
 <!-- JOIN -->
 <section id="v-join" class="hidden"><div class="wrap"><div class="card lift">
+  <div class="gbanner hidden" id="j-google"><span>✓</span><span>Google account connected. Finish your pass below, just once.</span></div>
   <label class="l" for="j-name" style="margin-top:2px">Your name</label>
   <input class="input" type="text" id="j-name" maxlength="60" autocomplete="given-name" placeholder="e.g. Nimal P.">
   <div class="hint">First name and last initial is enough.</div>
@@ -235,7 +242,7 @@ footer.foot{text-align:center;color:var(--mute);font-size:12.5px;margin-top:26px
   <input class="input" type="text" id="j-family" maxlength="30" placeholder="e.g. PERERA-SRILANKA">
   <div class="hint">Family members can use the same code so we know you travelled together.</div>
 
-  <p class="hint" style="margin-top:16px">We store your name, country, role, grade and the amounts you add, and nothing else: no phone, email or photos. Data is used only for combined totals and is deleted after the project ends.</p>
+  <p class="hint" style="margin-top:16px">We store your name, country, role, grade and the amounts you add, and nothing else: no phone, email or photos. If you use Google, we keep only a scrambled account ID, never your email. Data is used only for combined totals and is deleted after the project ends.</p>
   <div class="err" id="j-err"></div>
   <button class="btn gold" id="j-go" onclick="doJoin()">Create my pass</button>
   <div style="margin-top:10px"><button class="btn ghost" onclick="go('welcome')">Back</button></div>
@@ -259,6 +266,7 @@ footer.foot{text-align:center;color:var(--mute);font-size:12.5px;margin-top:26px
 
 <!-- LOGIN -->
 <section id="v-login" class="hidden"><div class="wrap"><div class="card lift">
+  <div class="gwrap hidden" id="g-login" style="margin-top:2px"><div class="gbtn" id="g-btn-login"></div><div class="or">or use your login code</div></div>
   <label class="l" for="l-code" style="margin-top:2px">Your login code</label>
   <input class="input" type="text" id="l-code" maxlength="9" placeholder="ABCD-2345" autocomplete="one-time-code" style="text-transform:uppercase;font:800 24px ui-monospace,Menlo,monospace;text-align:center;letter-spacing:.1em">
   <div class="err" id="l-err"></div>
@@ -344,6 +352,10 @@ footer.foot{text-align:center;color:var(--mute);font-size:12.5px;margin-top:26px
     <input class="input" type="text" id="p-input" maxlength="9" placeholder="ABCD-2345" style="text-transform:uppercase;font:800 22px ui-monospace,Menlo,monospace;text-align:center;letter-spacing:.1em">
     <div class="err" id="p-err"></div>
     <button class="btn" onclick="savePassCode()">Save to My pass</button>
+  </div>
+  <div id="p-google" class="card hidden" style="margin-top:12px">
+    <div id="p-g-on" class="hidden"><b style="color:var(--sapphire)">✓ Google sign-in is on</b><p class="muted" style="font-size:14px;margin:6px 0 0">On any phone, or after adding the app to your home screen, tap <b>Continue with Google</b> and your entries come straight back.</p></div>
+    <div id="p-g-off" class="hidden"><b style="color:var(--sapphire)">Stay signed in on any phone</b><p class="muted" style="font-size:14px;margin:6px 0 12px">Link your Google account once. After that, one tap brings your pass back on a new phone or the home-screen app. No code needed.</p><div class="gbtn" id="g-btn-link"></div><div class="err" id="p-g-err"></div></div>
   </div>
   <div style="margin-top:12px"><button class="btn ghost" onclick="closeSheets()">Close</button></div>
 </div></div>
@@ -433,6 +445,14 @@ async function doJoin() {
   if (J.u18 === null) return err.textContent = 'Please tell us if you are under 18.';
   if (J.u18 && !$('j-guardian').checked) return err.textContent = 'Please tick the box to confirm a parent, guardian or teacher knows.';
   $('j-go').disabled = true;
+  if (G.cred) {
+    try {
+      const r = await gcall('register', {credential: G.cred, profile: {name, country, role: J.role, grade: grade || null, under18: J.u18, guardian_ok: J.u18 ? true : null, events: J.event, family_code: $('j-family').value.trim() || null, first_visit: J.first}});
+      G.cred = null; S.token = r.token; LS.set('uzs_token', r.token);
+      if (r.login_code) { LS.set('uzs_code', r.login_code); $('c-code').textContent = r.login_code; $('c-who').textContent = name + ' · ' + country; resetCopy('c'); go('code') } else loadHome();
+    } catch (e) { err.textContent = e.message } finally { $('j-go').disabled = false }
+    return;
+  }
   try {
     const r = await rpc('register', {p_name: name, p_country: country, p_role: J.role, p_grade: grade || null, p_under18: J.u18, p_guardian_ok: J.u18 ? true : null,
       p_events: J.event, p_family_code: $('j-family').value.trim() || null, p_first_visit: J.first});
@@ -445,7 +465,7 @@ async function doLogin() {
   try { const r = await rpc('login_with_code', {p_code: code}); S.token = r.token; LS.set('uzs_token', r.token); LS.set('uzs_code', code); loadHome() }
   catch (x) { e.textContent = x.message }
 }
-function signOut() { if (!confirm('Sign out on this device? You will need your login code to come back.')) return; LS.del('uzs_token'); LS.del('uzs_code'); S.token = null; go('welcome') }
+function signOut() { if (!confirm('Sign out on this device? You will need your login code to come back.')) return; LS.del('uzs_token'); LS.del('uzs_code'); S.token = null; try { google.accounts.id.disableAutoSelect() } catch (e) {} go('welcome'); gRender() }
 
 // ---------- copy code ----------
 function resetCopy(p) { const b = $(p + '-copy'); b.textContent = 'Copy code'; b.classList.add('gold'); b.classList.remove('ghost') }
@@ -463,7 +483,7 @@ function openPass() {
   $('p-has').classList.toggle('hidden', !code); $('p-none').classList.toggle('hidden', !!code);
   if (code) { $('p-code').textContent = code; $('p-who').textContent = S.me ? S.me.name + ' · ' + S.me.country : ''; resetCopy('p') }
   $('p-err').textContent = ''; $('p-input').value = '';
-  openSheet('pass-sheet');
+  openSheet('pass-sheet'); gPassStatus();
 }
 async function savePassCode() {
   const code = $('p-input').value.trim().toUpperCase(), e = $('p-err'); e.textContent = '';
@@ -514,7 +534,7 @@ function renderHome() {
 
 // ---------- sheets ----------
 function openSheet(id) { const el = $(id); el._want = true; $('sheet-bg').style.display = 'block'; requestAnimationFrame(() => { if (el._want) el.classList.add('open') }) }
-function closeSheets() { ['sheet','pass-sheet'].forEach(id => { $(id)._want = false; $(id).classList.remove('open') }); setTimeout(() => { if (!$('sheet')._want && !$('pass-sheet')._want) $('sheet-bg').style.display = 'none' }, 220) }
+function closeSheets() { if (typeof G !== 'undefined') G.mode = 'auth'; ['sheet','pass-sheet'].forEach(id => { $(id)._want = false; $(id).classList.remove('open') }); setTimeout(() => { if (!$('sheet')._want && !$('pass-sheet')._want) $('sheet-bg').style.display = 'none' }, 220) }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheets() });
 
 // ---------- add ----------
@@ -580,10 +600,63 @@ async function enablePush() {
 }
 async function testPush() { try { const ok = await rpc('request_test_push', {p_token: S.token}); toast(ok ? 'Test sent. It arrives in a few seconds.' : 'Please wait a minute and try again.', '🔔') } catch (e) { toast(e.message, '⚠️') } }
 
+// ---------- Google sign-in & staying signed in ----------
+const GFN = SB + '/functions/v1/google-auth';
+let G = {id: null, ready: false, cred: null, mode: 'auth'};
+async function gcall(action, body) {
+  const r = await fetch(GFN, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(Object.assign({action}, body))});
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.message || 'Google sign-in failed. Please try again.');
+  return d;
+}
+async function gInit() {
+  try { G.id = await rpc('google_client_id', {}) } catch (e) { return }
+  if (!G.id) return;
+  await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc) }).catch(() => null);
+  if (!window.google || !google.accounts) return;
+  google.accounts.id.initialize({client_id: G.id, callback: gCallback, auto_select: true, cancel_on_tap_outside: false, itp_support: true, use_fedcm_for_prompt: true, context: 'signin'});
+  G.ready = true; gRender();
+  if (!S.token) google.accounts.id.prompt();
+}
+function gButton(el, text) {
+  if (!G.ready || !el) return; el.innerHTML = '';
+  const w = Math.min(400, Math.max(240, Math.round(el.getBoundingClientRect().width || 320)));
+  google.accounts.id.renderButton(el, {type: 'standard', theme: 'outline', size: 'large', shape: 'pill', text, logo_alignment: 'center', width: w});
+}
+function gRender() {
+  if (!G.ready) return;
+  $('g-welcome').classList.remove('hidden'); $('g-login').classList.remove('hidden');
+  gButton($('g-btn-welcome'), 'continue_with'); gButton($('g-btn-login'), 'signin_with');
+}
+async function gCallback(resp) {
+  if (G.mode === 'link' && S.token) {
+    G.mode = 'auth';
+    try { await gcall('link', {credential: resp.credential, token: S.token}); toast('Google sign-in is on', '✓'); gPassStatus() } catch (e) { $('p-g-err').textContent = e.message }
+    return;
+  }
+  try {
+    const r = await gcall('login', {credential: resp.credential});
+    if (r.token) { S.token = r.token; LS.set('uzs_token', r.token); toast('Signed in with Google', '✓'); return loadHome() }
+    G.cred = resp.credential;
+    if (r.name && !$('j-name').value) $('j-name').value = r.name;
+    $('j-google').classList.remove('hidden'); go('join');
+  } catch (e) { toast(e.message, '⚠️') }
+}
+async function gPassStatus() {
+  const box = $('p-google'); if (!G.ready || !S.token) { box.classList.add('hidden'); return }
+  let on = false; try { on = await rpc('google_status', {p_token: S.token}) } catch (e) {}
+  box.classList.remove('hidden'); $('p-g-on').classList.toggle('hidden', !on); $('p-g-off').classList.toggle('hidden', on);
+  $('p-g-err').textContent = '';
+  if (!on) { G.mode = 'link'; requestAnimationFrame(() => gButton($('g-btn-link'), 'continue_with')) }
+}
+// Ask the browser not to clear this app's storage, so the sign-in stays put.
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist() } catch (e) {}
+
 // ---------- boot ----------
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 buildJoin();
 if (S.token) loadHome(); else go('welcome');
+gInit();
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.token && !$('v-home').classList.contains('hidden')) loadHome() });
 </script>
 </body>
