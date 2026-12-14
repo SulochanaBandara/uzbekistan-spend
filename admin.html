@@ -4,219 +4,344 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0F2038">
-<title>Live Impact Dashboard | STEAM AHEAD 2026 & YALA 2026 in Uzbekistan</title>
+<meta name="theme-color" content="#0B192C">
+<title>Live impact | STEAM AHEAD 2026 and YALA 2026 in Uzbekistan</title>
 <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/favicon-48.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="assets/globe.js">
+<link rel="modulepreload" href="assets/vendor/cobe.js">
+<link rel="stylesheet" href="assets/fonts.css">
 <style>
-:root{--sapphire:#0F2038;--sapphire2:#143B52;--gold:#C8A24A;--gold-soft:#F3E8C9;--teal:#1A6B7C;--ivory:#F8F6F1;--ink:#14202E;--mute:#5B6676;--line:#E4DFD3;--red:#B42318;
-  --shadow:0 1px 2px rgba(15,32,56,.06),0 8px 24px rgba(15,32,56,.08);
-  --tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg fill='none' stroke='%23C8A24A' stroke-width='1.2' opacity='.55'%3E%3Cpath d='M18 3l4.2 6.8L30 9l-.8 7.8L36 21l-6.8 4.2L30 33l-7.8-.8L18 39l-4.2-6.8L6 33l.8-7.8L0 21l6.8-4.2L6 9l7.8.8z' transform='translate(0 -3)'/%3E%3Ccircle cx='18' cy='18' r='4.5'/%3E%3C/g%3E%3C/svg%3E")}
+:root{--night:#0B192C;--night3:#163250;--teal:#0E8A8A;--teal-hi:#14B8A6;--gold:#D9A441;--gold-deep:#B8862C;--ivory:#F7F4EC;--paper:#FBF9F4;--ink:#0B192C;--ink2:#3C4A5C;--mute:#6B7686;--hair:rgba(217,164,65,.22);--hair-ink:rgba(11,25,44,.12);--danger:#A63A2B;
+  --serif:'Fraunces',Georgia,serif;--sans:'Jakarta',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JBMono',ui-monospace,Menlo,Consolas,monospace;
+  --girih:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23D9A441' stroke-width='.7'%3E%3Cpath d='M60 18l9.9 17.1L87 25.2l-4.1 19.4L102 54l-17.1 9.9L94.8 81 75.4 76.9 66 96 56.1 78.9 39 88.8l4.1-19.4L24 60l17.1-9.9L31.2 33l19.4 4.1z' transform='translate(0 -3)'/%3E%3Ccircle cx='60' cy='57' r='13'/%3E%3Cpath d='M0 0l18 18M120 0l-18 18M0 120l18-18M120 120l-18-18M60 0v8M60 112v8M0 60h8M112 60h8'/%3E%3C/g%3E%3C/svg%3E")}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--ivory);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:var(--ivory);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 body{overflow-x:hidden}
-button,input{font:inherit}
-.hero{position:relative;background:linear-gradient(160deg,var(--sapphire),var(--sapphire2));color:#fff;padding:calc(16px + env(safe-area-inset-top)) 20px 34px;overflow:hidden}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--tile) repeat-x;background-size:28px 28px}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 90% at 100% 0%,rgba(200,162,74,.2) 0,transparent 55%);pointer-events:none}
-.hin{position:relative;max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
-.lockup{display:flex;align-items:center;gap:10px;background:var(--ivory);border-radius:16px;padding:8px 14px;border:1px solid rgba(200,162,74,.55);box-shadow:0 2px 10px rgba(0,0,0,.18)}
-.lockup img{height:48px;width:auto;display:block;object-fit:contain}
-.lockup .sep{width:1px;height:36px;background:var(--line)}
-.titles{flex:1 1 320px;min-width:0}
-.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:800}
-h1{margin:4px 0 0;font-size:28px;line-height:1.15;letter-spacing:-.01em}
-.sub{color:rgba(255,255,255,.8);margin-top:4px;font-size:14px}
-.live{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:13px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:6px 11px;border-radius:999px;margin-top:10px}
-.dot{width:8px;height:8px;border-radius:50%;background:#3DDC97;box-shadow:0 0 0 0 rgba(61,220,151,.6);animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,151,.55)}70%{box-shadow:0 0 0 9px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
-.toggle{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:8px 12px;border-radius:14px;color:#fff;font-weight:700;font-size:14px;min-height:44px}
-.sw{width:42px;height:24px;border-radius:999px;background:rgba(255,255,255,.3);position:relative;transition:background .2s}
-.sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
-.toggle.on .sw{background:var(--gold)}.toggle.on .sw::after{transform:translateX(18px)}
-main{max-width:1180px;margin:-16px auto 0;padding:0 18px 40px;position:relative;z-index:2}
-.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
-.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 18px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--teal)}
-.kpi.hero-k{background:linear-gradient(150deg,#132A45,#0F2038);color:#fff;border-color:rgba(200,162,74,.6)}
-.kpi.hero-k::before{background:var(--gold)}
-.kpi .v{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.05;color:var(--sapphire)}
-.kpi.hero-k .v{color:#fff}
-.kpi .k{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-top:8px}
-.kpi.hero-k .k{color:var(--gold)}
-.kpi .s{font-size:12.5px;color:var(--mute);margin-top:4px}
-.kpi.hero-k .s{color:rgba(255,255,255,.7)}
-.strip{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
-.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13.5px;color:var(--mute)}
-.pill b{color:var(--sapphire)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
-.grid>*,.kpis>*{min-width:0}
-.grid .wide{grid-column:1/-1}
-h2{font-size:15px;margin:0 0 14px;color:var(--sapphire);letter-spacing:.02em;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-h2 small{font-weight:600;color:var(--mute);font-size:12.5px}
-.bars{display:grid;gap:11px}
-.bar .row{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:5px}
-.bar .row span:first-child{font-weight:700;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bar .row span:last-child{font-weight:800;color:var(--sapphire);white-space:nowrap;font-variant-numeric:tabular-nums}
-.bar .row em{font-style:normal;font-weight:600;color:var(--mute);margin-right:8px}
-.track{height:12px;background:#F0ECE2;border-radius:999px;overflow:hidden}
-.fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--teal),#2A8FA3);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
-.bar.gold .fill{background:linear-gradient(90deg,#B89035,var(--gold))}
-.empty{color:var(--mute);font-size:14px;padding:18px 0;text-align:center}
-.days{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:8px}
-.days .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
-.days .lab{overflow:hidden;max-width:100%}
-.days .stick{width:100%;max-width:38px;background:linear-gradient(180deg,var(--gold),#B89035);border-radius:8px 8px 3px 3px;height:0;transition:height 1.1s cubic-bezier(.2,.8,.2,1)}
-.days .lab{font-size:11px;color:var(--mute);white-space:nowrap}
-.admin{margin-top:14px}
-.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.btn{border:0;border-radius:12px;min-height:44px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--teal);color:#fff;font-size:14.5px}
-.btn.gold{background:linear-gradient(180deg,#D4B05A,#B89035);color:#1B1405}
-.btn.ghost{background:#fff;color:var(--sapphire);border:1.5px solid var(--line)}
-input.in{min-height:44px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:#fff}
-.err{color:var(--red);margin-top:8px;font-weight:600;font-size:14px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--teal-hi);outline-offset:2px;border-radius:6px}
 .hidden{display:none!important}
-.muted{color:var(--mute)}
-.gate{max-width:520px;margin:0 auto}
-.note{font-size:12.5px;color:var(--mute);margin-top:16px;text-align:center}
+.icon{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+.stage{position:relative;background:radial-gradient(90% 90% at 75% 35%,var(--night3) 0%,var(--night) 60%);color:var(--ivory);overflow:hidden;padding:calc(14px + env(safe-area-inset-top)) 28px 0}
+.stage::before{content:"";position:absolute;inset:0;background:var(--girih);background-size:120px;opacity:.07;mask-image:linear-gradient(90deg,#000 0%,transparent 55%);-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 55%);pointer-events:none}
+.wrap{position:relative;max-width:1240px;margin:0 auto}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:relative;z-index:3}
+.plaque{display:flex;align-items:center;gap:12px;background:var(--ivory);border-radius:12px;padding:7px 14px;border:1px solid rgba(217,164,65,.55);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.plaque img{height:40px;width:auto;display:block}
+.plaque i{width:1px;height:28px;background:rgba(11,25,44,.15)}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:rgba(247,244,236,.75)}
+.live b{width:8px;height:8px;border-radius:50%;background:#3DDC97;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,151,.55)}70%{box-shadow:0 0 0 9px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
+.spacer{flex:1}
+.seg{display:inline-flex;border:1px solid var(--hair);border-radius:999px;padding:3px;background:rgba(0,0,0,.18)}
+.seg button{min-height:38px;min-width:44px;padding:0 12px;border:0;background:none;border-radius:999px;color:rgba(247,244,236,.7);font-weight:600;font-size:13px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ivory);color:var(--night)}
+.toggle{display:inline-flex;align-items:center;gap:10px;cursor:pointer;user-select:none;border:1px solid var(--hair);padding:0 14px;border-radius:999px;min-height:44px;font-weight:600;font-size:14px;background:rgba(0,0,0,.18)}
+.sw{width:38px;height:22px;border-radius:999px;background:rgba(255,255,255,.25);position:relative;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.toggle[aria-checked=true] .sw{background:var(--gold)}.toggle[aria-checked=true] .sw::after{transform:translateX(16px)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:20px;position:relative;z-index:2}
+.hero h1{font:500 clamp(30px,3.6vw,50px)/1.05 var(--serif);font-variation-settings:"opsz" 120;letter-spacing:-.02em;margin:34px 0 10px;max-width:16ch;text-wrap:balance}
+.hero .sub{color:rgba(247,244,236,.7);max-width:48ch;margin:0}
+.total{margin-top:34px}
+.total .lbl{font-size:14px;color:rgba(247,244,236,.7)}
+.total .v{font:600 clamp(48px,7.2vw,104px)/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.04em;color:#FFF8E8;margin-top:8px}
+.total .s{font:500 14px var(--mono);color:var(--gold);margin-top:10px}
+.globe-wrap{position:relative;width:100%;max-width:560px;aspect-ratio:1;margin:0 auto -90px;justify-self:center}
+.globe-wrap canvas{width:100%;height:100%;opacity:0;transition:opacity 1.4s;cursor:grab;touch-action:pan-y}
+.globe-wrap::after{content:"";position:absolute;inset:10%;border-radius:50%;box-shadow:0 0 140px 20px rgba(20,184,166,.13);pointer-events:none}
+.kpis{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--hair);margin-top:10px}
+.kpi{padding:20px 18px 26px 0}
+.kpi+.kpi{padding-left:22px;border-left:1px solid var(--hair)}
+.kpi .v{font:600 clamp(30px,3.4vw,46px)/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.kpi .k{font-size:14px;font-weight:600;margin-top:10px}
+.kpi .s{font-size:12.5px;color:rgba(247,244,236,.6);margin-top:2px}
+
+main{max-width:1240px;margin:0 auto;padding:36px 28px 60px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 56px}
+.grid .wide{grid-column:1/-1}
+section h2{font:500 24px/1.15 var(--serif);font-variation-settings:"opsz" 36;margin:0;letter-spacing:-.01em}
+section .unit{font-size:13px;color:var(--mute);margin:4px 0 16px}
+.bars{border-top:1px solid var(--ink)}
+.bar{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 116px;align-items:center;gap:16px;padding:11px 0;border-bottom:1px solid var(--hair-ink)}
+.bar .n{display:flex;align-items:center;gap:10px;font-weight:600;min-width:0}
+.bar .n span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .n .icon{color:var(--teal);width:20px;height:20px}
+.bar .cc{font:600 11.5px/1 var(--mono);color:var(--teal);border:1px solid rgba(14,138,138,.35);border-radius:5px;padding:4px 5px;min-width:30px;text-align:center}
+.track{height:10px;background:rgba(11,25,44,.06);border-radius:2px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--teal);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.gold .fill{background:var(--gold)}
+.ink .fill{background:var(--night)}
+.bar .val{font:600 15px var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.bar .val small{display:block;font:500 12px var(--sans);color:var(--mute)}
+.days{display:flex;align-items:flex-end;gap:6px;height:170px;border-bottom:1px solid var(--ink);padding-top:10px}
+.days .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.days .stick{width:100%;max-width:34px;background:var(--gold);height:0;transition:height 1.2s cubic-bezier(.2,.8,.2,1);border-radius:2px 2px 0 0}
+.days .stick.today{background:var(--teal)}
+.dlab{display:flex;gap:6px;margin-top:8px}
+.dlab span{flex:1;text-align:center;font:500 11px var(--mono);color:var(--mute);white-space:nowrap;overflow:hidden}
+.empty{color:var(--mute);padding:20px 0;border-bottom:1px solid var(--hair-ink)}
+.tools{margin-top:52px;border:1px solid var(--hair-ink);border-radius:16px;padding:20px;background:var(--paper)}
+.tools h2{font:600 18px var(--serif);margin:0 0 4px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;min-height:44px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--night);color:var(--ivory);font-size:14.5px}
+.btn.gold{background:linear-gradient(180deg,#E5B653,var(--gold) 55%,var(--gold-deep));color:var(--night)}
+.btn.line{background:#fff;color:var(--ink);border:1px solid var(--hair-ink)}
+input.in{min-height:44px;padding:10px 12px;border:1px solid rgba(11,25,44,.2);border-radius:12px;font-size:15px;background:#fff;color:var(--ink)}
+.err{color:var(--danger);margin-top:8px;font-weight:600;font-size:14px}
+.err:empty{display:none}
+.note{font-size:13px;color:var(--mute);margin-top:40px;max-width:80ch}
+.gate{max-width:520px;margin:34px 0 60px;position:relative;z-index:3}
+.gate h2{font:500 28px var(--serif);margin:0 0 8px}
+.gate p{color:rgba(247,244,236,.7);margin:0 0 16px}
+.gate .controls{margin:0}
+.gate input.in{flex:1;min-width:180px}
+.gate .err{color:#FFB4A6}
 body.present .admin-only{display:none!important}
-body.present .kpi .v{font-size:42px}
-body.present h1{font-size:32px}
-@media (max-width:1060px){.kpis{grid-template-columns:repeat(3,1fr)}.kpi.hero-k{grid-column:span 3}}
-@media (max-width:720px){.days .col:nth-child(even) .lab{visibility:hidden}.days{gap:4px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi.hero-k{grid-column:span 2}.grid{grid-template-columns:minmax(0,1fr)}.lockup img{height:38px}.lockup{gap:8px;padding:7px 10px}h1{font-size:23px}.kpi .v{font-size:28px}body.present .kpi .v{font-size:32px}.hin{gap:12px}}
-@media (max-width:380px){.lockup img{height:32px}}
+body.present .total .v{font-size:clamp(56px,8.4vw,120px)}
+@media (max-width:900px){
+  .stage{padding:calc(12px + env(safe-area-inset-top)) 16px 0}
+  .plaque img{height:30px}.plaque{gap:8px;padding:6px 10px}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero h1{margin-top:26px}
+  .globe-wrap{max-width:400px;margin:-10px auto -70px;order:2}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi:nth-child(3){padding-left:0;border-left:0}
+  .kpi:nth-child(n+3){border-top:1px solid var(--hair)}
+  main{padding:28px 16px 50px}
+  .grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .bar{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+  .bar .track{grid-column:1/-1;grid-row:2}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="hin">
-    <div class="lockup" aria-label="SIMCC, STEAM AHEAD 2026, YALA 2026 and Scholastic Trust Singapore">
-      <img src="assets/logos/simcc.png" alt="SIMCC" width="160" height="160"><div class="sep"></div>
-      <img src="assets/logos/steam-ahead-2026.png" alt="STEAM AHEAD 2026" width="166" height="160"><div class="sep"></div>
-      <img src="assets/logos/yala.png" alt="YALA 2026" width="166" height="160"><div class="sep"></div>
-      <img src="assets/logos/sts.png" alt="Scholastic Trust Singapore" width="160" height="160">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-food" viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8 16.5h8"/><path d="M9 3.5c-.8 1 .8 2 0 3M12 3c-.8 1 .8 2 0 3M15 3.5c-.8 1 .8 2 0 3"/></symbol>
+  <symbol id="i-shopping" viewBox="0 0 24 24"><path d="M5 8h14l-1 12.5H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/><path d="M12 12.5l1.2 1.5L12 15.5 10.8 14z"/></symbol>
+  <symbol id="i-transport" viewBox="0 0 24 24"><path d="M4 16v-3.5L6 7.5h12l2 5V16z"/><path d="M4 12.5h16"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/><path d="M10 5h4"/></symbol>
+  <symbol id="i-sightseeing" viewBox="0 0 24 24"><path d="M4 21V10.5a8 8 0 0 1 16 0V21"/><path d="M8 21v-8.5a4 4 0 0 1 8 0V21"/><path d="M2.5 21h19"/><path d="M12 2.5v2"/></symbol>
+  <symbol id="i-hotel" viewBox="0 0 24 24"><path d="M3 19V6M3 15h18v4"/><path d="M3 11h7.5v4"/><path d="M10.5 11H18a3 3 0 0 1 3 3v1"/><circle cx="6.5" cy="9" r="1.4"/></symbol>
+  <symbol id="i-other" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><rect x="9.5" y="11" width="6" height="6.5" rx="1"/><path d="M12.5 11v6.5M9.5 14.2h6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+</svg>
+
+<header class="stage">
+  <div class="wrap">
+    <div class="top">
+      <div class="plaque" aria-label="SIMCC, STEAM AHEAD 2026, YALA 2026 and Scholastic Trust Singapore">
+        <img src="assets/logos/simcc.png" alt="SIMCC" width="160" height="160"><i></i>
+        <img src="assets/logos/steam-ahead-2026.png" alt="STEAM AHEAD 2026" width="166" height="160"><i></i>
+        <img src="assets/logos/yala.png" alt="YALA 2026" width="166" height="160"><i></i>
+        <img src="assets/logos/sts.png" alt="Scholastic Trust Singapore" width="160" height="160">
+      </div>
+      <span class="live hidden" id="live"><b></b><span id="d-updated"></span></span>
+      <span class="spacer"></span>
+      <div class="seg" id="lang" role="group" aria-label="Language"></div>
+      <div id="present-toggle" class="toggle hidden" role="switch" aria-checked="false" tabindex="0" onclick="togglePresent()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePresent()}"><span data-t="present"></span><span class="sw"></span></div>
     </div>
-    <div id="present-toggle" class="toggle hidden" role="switch" aria-checked="false" tabindex="0" onclick="togglePresent()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePresent()}">
-      <span>Presentation mode</span><span class="sw"></span>
+
+    <div class="gate hidden" id="setup">
+      <h2 data-t="setup.t"></h2><p data-t="setup.d"></p>
+      <div class="controls"><input class="in" id="s-code" type="password" autocomplete="new-password" data-tp="setup.p1"><input class="in" id="s-code2" type="password" autocomplete="new-password" data-tp="setup.p2"><button class="btn gold" onclick="doSetup()" data-t="setup.b"></button></div>
+      <div class="err" id="s-err"></div>
     </div>
-    <div class="titles" style="flex-basis:100%">
-      <div class="eyebrow">STEAM AHEAD 2026 · YALA 2026 · Tashkent, Uzbekistan</div>
-      <h1>International delegations' spending in Uzbekistan</h1>
-      <div class="live hidden" id="live"><span class="dot"></span><span id="d-updated">Live</span></div>
+    <div class="gate hidden" id="login">
+      <h2 data-t="login.t"></h2><p data-t="login.d"></p>
+      <div class="controls"><input class="in" id="a-code" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()" data-tp="login.p"><button class="btn gold" onclick="doLogin()" data-t="login.b"></button></div>
+      <div class="err" id="a-err"></div>
+    </div>
+
+    <div id="dash-top" class="hidden">
+      <div class="hero">
+        <div>
+          <h1 data-t="title"></h1>
+          <p class="sub" data-t="sub"></p>
+          <div class="total"><div class="lbl" data-t="k.total"></div><div class="v" id="k-total">$0</div><div class="s" id="k-total-s"></div></div>
+        </div>
+        <div class="globe-wrap" id="globe-wrap"><canvas id="globe" role="img" aria-label="Globe of participating countries converging on Tashkent"></canvas></div>
+      </div>
+      <div class="kpis" id="kpis">
+        <div class="kpi"><div class="v" id="k-del">0</div><div class="k" data-t="k.del"></div><div class="s" id="k-del-s"></div></div>
+        <div class="kpi"><div class="v" id="k-cty">0</div><div class="k" data-t="k.cty"></div><div class="s" data-t="k.cty.s"></div></div>
+        <div class="kpi"><div class="v" id="k-out">0%</div><div class="k" data-t="k.out"></div><div class="s" data-t="k.out.s"></div></div>
+        <div class="kpi"><div class="v" id="k-first">0%</div><div class="k" data-t="k.first"></div><div class="s" data-t="k.first.s"></div></div>
+      </div>
     </div>
   </div>
 </header>
 
-<main>
-  <div class="card gate hidden" id="setup">
-    <h2>Create the admin passcode</h2>
-    <p class="muted" style="margin-top:0">This is done once. Choose at least 8 characters and keep it private. Anyone with it can see the combined data.</p>
-    <div class="controls"><input class="in" id="s-code" type="password" placeholder="New passcode"><input class="in" id="s-code2" type="password" placeholder="Repeat passcode"><button class="btn" onclick="doSetup()">Save passcode</button></div>
-    <div class="err" id="s-err"></div>
-  </div>
-  <div class="card gate hidden" id="login">
-    <h2>Enter the admin passcode</h2>
-    <div class="controls"><input class="in" id="a-code" type="password" placeholder="Passcode" onkeydown="if(event.key==='Enter')doLogin()" style="flex:1"><button class="btn" onclick="doLogin()">Open dashboard</button></div>
-    <div class="err" id="a-err"></div>
+<main id="dash" class="hidden">
+  <div class="grid">
+    <section><h2 data-t="c.cat"></h2><div class="unit" data-t="u.usd"></div><div class="bars" id="c-cat"></div></section>
+    <section><h2 data-t="c.city"></h2><div class="unit" data-t="u.usd"></div><div class="bars gold" id="c-city"></div></section>
+    <section class="wide"><h2 data-t="c.country"></h2><div class="unit" data-t="u.country"></div><div class="bars ink" id="c-country"></div></section>
+    <section class="wide"><h2 data-t="c.day"></h2><div class="unit" data-t="u.day"></div><div id="c-day"></div></section>
   </div>
 
-  <div id="dash" class="hidden">
-    <div class="kpis" id="kpis"></div>
-    <div class="strip" id="strip"></div>
-    <div class="grid">
-      <div class="card"><h2>Spend by category <small>USD</small></h2><div class="bars" id="c-cat"></div></div>
-      <div class="card"><h2>Spend by city <small>USD</small></h2><div class="bars" id="c-city"></div></div>
-      <div class="card wide"><h2>Spend and delegates by country <small>USD · delegates</small></h2><div class="bars" id="c-country"></div></div>
-      <div class="card wide"><h2>Daily spend <small>USD per day</small></h2><div id="c-day"></div></div>
+  <div class="tools admin-only">
+    <h2>Admin tools</h2>
+    <p class="note" style="margin:0">These controls are hidden in Presentation mode. The CSV keeps the same columns and anonymous participant codes, so it pastes straight into the Live_Tracker_Paste tab of the Economic Impact Calculator. Who has joined: <span id="roles"></span>. Reminders switched on: <span id="withrem"></span>.</p>
+    <div class="controls">
+      <button class="btn" onclick="exportCsv()"><svg class="icon"><use href="#i-dl"/></svg>Download CSV for Excel</button>
+      <button class="btn line" onclick="load()"><svg class="icon"><use href="#i-refresh"/></svg>Refresh now</button>
+      <button class="btn line" onclick="remindNow()"><svg class="icon"><use href="#i-bell"/></svg>Send reminder to everyone now</button>
+      <span style="flex:1"></span>
+      <input class="in" id="r-rate" type="number" style="width:120px" aria-label="So'm per US dollar"><span style="color:var(--mute)">so'm per US$</span><button class="btn line" onclick="setRate()">Update rate</button>
+      <button class="btn line" onclick="lock()"><svg class="icon"><use href="#i-lock"/></svg>Lock</button>
     </div>
-
-    <div class="card admin admin-only">
-      <h2>Admin tools <small>hidden in Presentation mode</small></h2>
-      <div class="controls">
-        <button class="btn ghost" onclick="load()">Refresh now</button>
-        <button class="btn" onclick="exportCsv()">Download CSV for Excel</button>
-        <button class="btn ghost" onclick="remindNow()">Send reminder to everyone now</button>
-        <span style="flex:1"></span>
-        <input class="in" id="r-rate" type="number" style="width:120px" aria-label="Exchange rate"><span class="muted">so'm per US$</span><button class="btn ghost" onclick="setRate()">Update rate</button>
-        <button class="btn ghost" onclick="lock()">Lock</button>
-      </div>
-      <div class="err" id="r-err"></div>
-      <p class="muted" style="font-size:13px;margin:12px 0 0">The CSV uses anonymous participant codes and keeps the same columns, so paste it into the Live_Tracker_Paste tab of the Economic Impact Calculator. Who has joined: <span id="roles"></span></p>
-    </div>
-    <p class="note">Figures are logged by delegates themselves and update live. Amounts in so'm are converted at <span id="rate-note">12,000</span> so'm per US$. Individual names are never shown.</p>
+    <div class="err" id="r-err"></div>
   </div>
+  <p class="note" id="note"></p>
 </main>
 
 <script>
 const SB = 'https://hdkztvkdoehnvuwvbnfm.supabase.co', KEY = 'sb_publishable_TatezlsEtxRr1yaIMOcn3g_9a5xQ8Oc';
 const $ = id => document.getElementById(id);
-async function rpc(fn, args) { const r = await fetch(`${SB}/rest/v1/rpc/${fn}`, {method: 'POST', headers: {apikey: KEY, 'Content-Type': 'application/json'}, body: JSON.stringify(args || {})});
-  const t = await r.text(); let d = null; try { d = t ? JSON.parse(t) : null } catch (e) { d = t } if (!r.ok) throw new Error((d && d.message) || 'Error'); return d }
+const TX = {
+ en: {present:'Presentation mode', title:'International delegations in Uzbekistan', sub:'STEAM AHEAD 2026 and YALA 2026. Every figure is logged by the delegates themselves and updates live.',
+  'k.total':'Total direct spend', 'k.del':'Delegates tracked', 'k.cty':'Countries represented', 'k.cty.s':'delegations using the tracker', 'k.out':'Spending outside Tashkent', 'k.out.s':'share of delegates who logged spend in other regions', 'k.first':'First-time visitors', 'k.first.s':'share of delegates on their first visit',
+  'k.del.s':'{n} logged today', 'c.cat':'Where the money goes', 'c.city':'Spend by city', 'c.country':'Delegations by country', 'c.day':'Daily spend', 'u.usd':'US dollars', 'u.country':'US dollars and delegates', 'u.day':'US dollars per day, Tashkent time', 'delegates1':'1 delegate', 'delegatesN':'{n} delegates',
+  'empty':'No spending logged yet', 'updated':'Live, updated {t}', 'note':'Amounts logged in so’m are converted at {r} so’m per US dollar. Individual names are never shown.',
+  'setup.t':'Create the admin passcode', 'setup.d':'Done once. Use at least 8 characters and keep it private: anyone with it can see the combined data.', 'setup.p1':'New passcode', 'setup.p2':'Repeat passcode', 'setup.b':'Save passcode', 'setup.mismatch':'The two passcodes do not match.',
+  'login.t':'Live impact dashboard', 'login.d':'Enter the admin passcode to open it.', 'login.p':'Passcode', 'login.b':'Open dashboard',
+  cat:{food:'Dining and cafés',shopping:'Shopping and souvenirs',transport:'Local transport',sightseeing:'Tours and attractions',hotel:'Extra hotel nights',other:'SIM card and other'},
+  city:{'Tashkent':'Tashkent','Samarkand':'Samarkand','Bukhara':'Bukhara','Khiva':'Khiva','Chimgan / Amirsoy':'Chimgan / Amirsoy','Other':'Other'}},
+ uz: {present:'Taqdimot rejimi', title:'Oʻzbekistondagi xalqaro delegatsiyalar', sub:'STEAM AHEAD 2026 va YALA 2026. Har bir raqamni delegatlarning oʻzi kiritadi va u jonli yangilanadi.',
+  'k.total':'Jami toʻgʻridan-toʻgʻri xarajat', 'k.del':'Kuzatilayotgan delegatlar', 'k.cty':'Mamlakatlar', 'k.cty.s':'trekerdan foydalanayotgan delegatsiyalar', 'k.out':'Toshkentdan tashqaridagi xarajat', 'k.out.s':'boshqa hududlarda xarajat qilgan delegatlar ulushi', 'k.first':'Birinchi marta kelganlar', 'k.first.s':'birinchi marta kelgan delegatlar ulushi',
+  'k.del.s':'bugun {n} kishi yozdi', 'c.cat':'Pul nimaga sarflanmoqda', 'c.city':'Shaharlar boʻyicha xarajat', 'c.country':'Mamlakatlar boʻyicha delegatsiyalar', 'c.day':'Kunlik xarajat', 'u.usd':'AQSh dollari', 'u.country':'AQSh dollari va delegatlar', 'u.day':'Kunlik AQSh dollari, Toshkent vaqti', 'delegates1':'1 delegat', 'delegatesN':'{n} delegat',
+  'empty':'Hali xarajat yozilmagan', 'updated':'Jonli, {t} da yangilandi', 'note':'Soʻmda kiritilgan summalar 1 AQSh dollari = {r} soʻm kursida hisoblanadi. Shaxsiy ismlar hech qachon koʻrsatilmaydi.',
+  'setup.t':'Administrator parolini yarating', 'setup.d':'Bir marta bajariladi. Kamida 8 belgi.', 'setup.p1':'Yangi parol', 'setup.p2':'Parolni takrorlang', 'setup.b':'Saqlash', 'setup.mismatch':'Parollar mos emas.',
+  'login.t':'Jonli taʼsir paneli', 'login.d':'Ochish uchun administrator parolini kiriting.', 'login.p':'Parol', 'login.b':'Panelni ochish',
+  cat:{food:'Ovqat va kafelar',shopping:'Xarid va suvenirlar',transport:'Shahar transporti',sightseeing:'Ekskursiya va diqqatga sazovor joylar',hotel:'Qoʻshimcha mehmonxona tunlari',other:'SIM-karta va boshqalar'},
+  city:{'Tashkent':'Toshkent','Samarkand':'Samarqand','Bukhara':'Buxoro','Khiva':'Xiva','Chimgan / Amirsoy':'Chimyon / Amirsoy','Other':'Boshqa'}},
+ ru: {present:'Режим презентации', title:'Международные делегации в Узбекистане', sub:'STEAM AHEAD 2026 и YALA 2026. Все цифры вносят сами делегаты, данные обновляются в реальном времени.',
+  'k.total':'Прямые расходы, всего', 'k.del':'Делегатов в учёте', 'k.cty':'Стран', 'k.cty.s':'делегации, использующие трекер', 'k.out':'Расходы за пределами Ташкента', 'k.out.s':'доля делегатов с расходами в регионах', 'k.first':'Впервые в стране', 'k.first.s':'доля делегатов, приехавших впервые',
+  'k.del.s':'сегодня внесли: {n}', 'c.cat':'На что тратят', 'c.city':'Расходы по городам', 'c.country':'Делегации по странам', 'c.day':'Расходы по дням', 'u.usd':'доллары США', 'u.country':'доллары США и делегаты', 'u.day':'доллары США в день, время Ташкента', 'delegates1':'1 делегат', 'delegatesN':'делегатов: {n}',
+  'empty':'Расходов пока нет', 'updated':'В реальном времени, обновлено {t}', 'note':'Суммы в сумах пересчитаны по курсу {r} сумов за доллар США. Имена участников никогда не показываются.',
+  'setup.t':'Создайте пароль администратора', 'setup.d':'Делается один раз. Не менее 8 символов.', 'setup.p1':'Новый пароль', 'setup.p2':'Повторите пароль', 'setup.b':'Сохранить', 'setup.mismatch':'Пароли не совпадают.',
+  'login.t':'Панель влияния в реальном времени', 'login.d':'Введите пароль администратора.', 'login.p':'Пароль', 'login.b':'Открыть панель',
+  cat:{food:'Еда и кафе',shopping:'Покупки и сувениры',transport:'Городской транспорт',sightseeing:'Экскурсии и достопримечательности',hotel:'Доп. ночи в отеле',other:'SIM-карта и прочее'},
+  city:{'Tashkent':'Ташкент','Samarkand':'Самарканд','Bukhara':'Бухара','Khiva':'Хива','Chimgan / Amirsoy':'Чимган / Амирсой','Other':'Другое'}},
+};
 const SS = {get: k => { try { return sessionStorage.getItem(k) } catch (e) { return null } }, set: (k, v) => { try { sessionStorage.setItem(k, v) } catch (e) {} }, del: k => { try { sessionStorage.removeItem(k) } catch (e) {} }};
 const LS = {get: k => { try { return localStorage.getItem(k) } catch (e) { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} }};
+let LANG = ['en','uz','ru'].includes(LS.get('uzs_admin_lang')) ? LS.get('uzs_admin_lang') : 'en';
+const t = (k, v) => { let s = TX[LANG][k] ?? TX.en[k] ?? k; if (v && typeof s === 'string') for (const x in v) s = s.replace('{' + x + '}', v[x]); return s };
+async function rpc(fn, args) { const r = await fetch(`${SB}/rest/v1/rpc/${fn}`, {method: 'POST', headers: {apikey: KEY, 'Content-Type': 'application/json'}, body: JSON.stringify(args || {})});
+  const tx = await r.text(); let d = null; try { d = tx ? JSON.parse(tx) : null } catch (e) { d = tx } if (!r.ok) throw new Error((d && d.message) || 'Error'); return d }
 const usd = n => '$' + Math.round(Number(n || 0)).toLocaleString('en-US');
 const pct = n => (isFinite(n) ? Math.round(n * 100) : 0) + '%';
-const CAT = {food: ['🍽️', 'Dining & cafés'], shopping: ['🛍️', 'Shopping & souvenirs'], transport: ['🚕', 'Local transport'], sightseeing: ['🏛️', 'Tours & attractions'], hotel: ['🏨', 'Extra hotel nights'], other: ['📱', 'SIM & misc']};
-const ROLE = {student: 'students', parent: 'parents', sibling: 'siblings', teacher: 'teachers', country_partner: 'Country Partners', other: 'other companions'};
-const FLAGS = {'Sri Lanka':'LK','India':'IN','Pakistan':'PK','Bangladesh':'BD','Nepal':'NP','Bhutan':'BT','Maldives':'MV','Malaysia':'MY','Singapore':'SG','Indonesia':'ID','Thailand':'TH','Vietnam':'VN','Cambodia':'KH','Laos':'LA','Philippines':'PH','Myanmar':'MM','Brunei':'BN','Timor-Leste':'TL','China':'CN','Hong Kong':'HK','Macau':'MO','Taiwan':'TW','Mongolia':'MN','Japan':'JP','South Korea':'KR','Kazakhstan':'KZ','Kyrgyzstan':'KG','Tajikistan':'TJ','Turkmenistan':'TM','Azerbaijan':'AZ','Georgia':'GE','Armenia':'AM','Türkiye':'TR','United Arab Emirates':'AE','Saudi Arabia':'SA','Qatar':'QA','Oman':'OM','Bahrain':'BH','Kuwait':'KW','Jordan':'JO','Iran':'IR','Egypt':'EG','Morocco':'MA','Nigeria':'NG','Ghana':'GH','Kenya':'KE','Uganda':'UG','Tanzania':'TZ','Ethiopia':'ET','South Africa':'ZA','Zimbabwe':'ZW','Australia':'AU','New Zealand':'NZ','United Kingdom':'GB','Ireland':'IE','Germany':'DE','France':'FR','Netherlands':'NL','Italy':'IT','Spain':'ES','Poland':'PL','Romania':'RO','Bulgaria':'BG','Lithuania':'LT','Ukraine':'UA','Russia':'RU','United States':'US','Canada':'CA','Mexico':'MX','Brazil':'BR','Argentina':'AR','Chile':'CL','Colombia':'CO','Peru':'PE'};
-const flag = n => FLAGS[n] ? FLAGS[n].replace(/./g, c => String.fromCodePoint(127397 + c.charCodeAt(0))) + ' ' : '';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-let CODE = SS.get('uzs_admin'), timer = null;
+let CODE = SS.get('uzs_admin'), timer = null, D = null, ROWS = null, GLOBE = null, GM = null;
 
-function show(id) { ['setup','login','dash'].forEach(x => $(x).classList.toggle('hidden', x !== id)); $('present-toggle').classList.toggle('hidden', id !== 'dash'); $('live').classList.toggle('hidden', id !== 'dash') }
-async function boot() { applyPresent(LS.get('uzs_present') === '1'); if (CODE) return load(); try { const ok = await rpc('admin_is_setup', {}); show(ok ? 'login' : 'setup') } catch (e) { show('login') } }
+function odo(el, text) {
+  const chars = [...text], prev = el._txt || '';
+  if (!el._built || prev.replace(/\d/g, '0') !== text.replace(/\d/g, '0')) {
+    el.innerHTML = '';
+    chars.forEach(ch => { const s = document.createElement('span');
+      if (/\d/.test(ch)) { s.style.cssText = 'display:inline-block;height:1em;overflow:hidden;line-height:1;vertical-align:top'; s.innerHTML = '<span style="display:flex;flex-direction:column;transition:transform 1.6s cubic-bezier(.16,.84,.24,1)">' + [...'0123456789'].map(x => `<span style="height:1em;line-height:1">${x}</span>`).join('') + '</span>' }
+      else s.textContent = ch; el.appendChild(s) });
+    el._built = true; el.offsetHeight;
+  }
+  requestAnimationFrame(() => { let i = 0; const cols = [...el.children].filter(c => c.firstChild && c.firstChild.nodeType === 1);
+    chars.forEach(ch => { if (/\d/.test(ch)) { cols[i].firstChild.style.transform = `translateY(-${Number(ch)}em)`; i++ } }) });
+  el._txt = text; el.setAttribute('aria-label', text);
+}
+
+function renderLang() {
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
+  document.querySelectorAll('[data-tp]').forEach(el => el.placeholder = t(el.dataset.tp));
+  $('lang').innerHTML = [['en','EN'],['uz','UZ'],['ru','RU']].map(([c, l]) => `<button aria-pressed="${c === LANG}" onclick="setLang('${c}')" lang="${c}">${l}</button>`).join('');
+  if (D) render();
+}
+function setLang(c) { LANG = c; LS.set('uzs_admin_lang', c); renderLang() }
+
+function show(id) {
+  $('setup').classList.toggle('hidden', id !== 'setup'); $('login').classList.toggle('hidden', id !== 'login');
+  const dash = id === 'dash'; $('dash-top').classList.toggle('hidden', !dash); $('dash').classList.toggle('hidden', !dash);
+  $('present-toggle').classList.toggle('hidden', !dash); $('live').classList.toggle('hidden', !dash);
+  if (dash) initGlobe();
+}
+async function boot() { renderLang(); applyPresent(LS.get('uzs_present') === '1'); if (CODE) return load(); try { const ok = await rpc('admin_is_setup', {}); show(ok ? 'login' : 'setup') } catch (e) { show('login') } }
 async function doSetup() { const a = $('s-code').value, b = $('s-code2').value; $('s-err').textContent = '';
-  if (a !== b) return $('s-err').textContent = 'The two passcodes do not match.';
+  if (a !== b) return $('s-err').textContent = t('setup.mismatch');
   try { await rpc('admin_setup', {p_code: a}); CODE = a; SS.set('uzs_admin', a); load() } catch (e) { $('s-err').textContent = e.message } }
 async function doLogin() { CODE = $('a-code').value; $('a-err').textContent = ''; try { await load(true) } catch (e) { $('a-err').textContent = e.message } }
 function lock() { SS.del('uzs_admin'); CODE = null; clearInterval(timer); applyPresent(false); show('login') }
-function applyPresent(on) { document.body.classList.toggle('present', on); const t = $('present-toggle'); t.classList.toggle('on', on); t.setAttribute('aria-checked', on); LS.set('uzs_present', on ? '1' : '0') }
+function applyPresent(on) { document.body.classList.toggle('present', on); $('present-toggle').setAttribute('aria-checked', on); LS.set('uzs_present', on ? '1' : '0') }
 function togglePresent() { applyPresent(!document.body.classList.contains('present')) }
 
-function bars(el, rows, opts) {
-  opts = opts || {};
-  if (!rows.length) { el.innerHTML = '<div class="empty">No spending logged yet</div>'; return }
+async function initGlobe() {
+  if (GLOBE || GM) return;
+  try { GM = await import('./assets/globe.js') } catch (e) { GM = false; return }
+  if (D) render();
+  if (!GM.supportsWebGL()) return;
+  GLOBE = GM.mountGlobe($('globe'), {focus: [30, 69], resumeSpin: true});
+  if (D) placeMarkers();
+}
+function placeMarkers() {
+  if (!GLOBE || !D) return;
+  const max = Math.max(1, ...D.by_country.map(c => c.people));
+  GLOBE.setMarkers(D.by_country.filter(c => GM.COUNTRY_BY_NAME[c.country]).map(c => ({location: GM.COUNTRY_BY_NAME[c.country].slice(2), size: 0.03 + 0.06 * Math.sqrt(c.people / max)})));
+  GLOBE.pulse();
+}
+
+function bars(el, rows) {
+  if (!rows.length) { el.innerHTML = `<div class="empty">${t('empty')}</div>`; return }
   const max = Math.max(1, ...rows.map(r => r.v));
-  el.innerHTML = rows.map(r => `<div class="bar${opts.gold ? ' gold' : ''}"><div class="row"><span>${r.label}</span><span>${r.extra ? `<em>${r.extra}</em>` : ''}${usd(r.v)}</span></div><div class="track"><div class="fill" data-w="${Math.max(2, r.v / max * 100)}"></div></div></div>`).join('');
+  el.innerHTML = rows.map(r => `<div class="bar"><div class="n">${r.lead || ''}<span>${r.label}</span></div><div class="track"><div class="fill" data-w="${Math.max(1.5, r.v / max * 100)}"></div></div><div class="val">${usd(r.v)}${r.extra ? `<small>${r.extra}</small>` : ''}</div></div>`).join('');
   requestAnimationFrame(() => requestAnimationFrame(() => el.querySelectorAll('.fill').forEach(f => f.style.width = f.dataset.w + '%')));
 }
-function daysChart(el, rows) {
-  if (!rows.length) { el.innerHTML = '<div class="empty">No spending logged yet</div>'; return }
+function days(el, rows) {
+  if (!rows.length) { el.innerHTML = `<div class="empty">${t('empty')}</div>`; return }
   rows = rows.slice(-21); const max = Math.max(1, ...rows.map(r => Number(r.usd)));
-  el.innerHTML = '<div class="days">' + rows.map(r => `<div class="col" title="${esc(r.spent_on)}: ${usd(r.usd)}"><div class="stick" data-h="${Math.max(3, Number(r.usd) / max * 118)}"></div><div class="lab">${new Date(r.spent_on + 'T12:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'short'})}</div></div>`).join('') + '</div>';
-  requestAnimationFrame(() => requestAnimationFrame(() => el.querySelectorAll('.stick').forEach(s => s.style.height = s.dataset.h + 'px')));
+  const today = new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Tashkent'}).format(new Date());
+  const f = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : LANG, innerWidth < 900 ? {day: 'numeric'} : {day: 'numeric', month: 'short'});
+  el.innerHTML = '<div class="days">' + rows.map(r => `<div class="col" title="${esc(r.spent_on)}: ${usd(r.usd)}"><div class="stick${r.spent_on === today ? ' today' : ''}" data-h="${Math.max(2, Number(r.usd) / max * 100)}"></div></div>`).join('') + '</div><div class="dlab">' + rows.map(r => `<span>${f.format(new Date(r.spent_on + 'T12:00'))}</span>`).join('') + '</div>';
+  requestAnimationFrame(() => requestAnimationFrame(() => el.querySelectorAll('.stick').forEach(s => s.style.height = s.dataset.h + '%')));
 }
 
 async function load(fromLogin) {
   let d, rows;
   try { [d, rows] = await Promise.all([rpc('admin_summary', {p_code: CODE}), rpc('admin_export', {p_code: CODE})]) }
   catch (e) { SS.del('uzs_admin'); CODE = null; if (fromLogin) throw e; return show('login') }
-  SS.set('uzs_admin', CODE); show('dash');
-  // Delegate-level indicators from the anonymous export (people who have logged at least one spend).
-  const people = {};
-  (rows || []).forEach(r => { const p = people[r.participant_ref] || (people[r.participant_ref] = {out: false, first: r.first_visit}); if (r.city && r.city !== 'Tashkent') p.out = true });
-  const P = Object.values(people), known = P.filter(p => p.first === true || p.first === false);
-  const disp = P.length ? P.filter(p => p.out).length / P.length : 0;
-  const first = known.length ? known.filter(p => p.first === true).length / known.length : 0;
-  const countries = d.by_country.length;
-  $('kpis').innerHTML = [
-    ['hero-k', usd(d.total_usd), 'Total tracked spend', 'USD logged live by delegates'],
-    ['', d.participants.toLocaleString('en-US'), 'Active delegates', `${d.active_today} logged today`],
-    ['', countries, 'Countries represented', 'delegations using the tracker'],
-    ['', pct(disp), 'Spending beyond Tashkent', 'share of delegates logging outside the capital'],
-    ['', pct(first), 'First-time visitors', 'share of delegates on their first visit'],
-  ].map(([c, v, k, s]) => `<div class="kpi ${c}"><div class="v">${v}</div><div class="k">${k}</div><div class="s">${s}</div></div>`).join('');
-  $('strip').innerHTML = `<span class="pill"><b>${d.entries.toLocaleString('en-US')}</b> entries</span><span class="pill">Average <b>${usd(d.participants ? d.total_usd / d.participants : 0)}</b> per delegate</span><span class="pill admin-only"><b>${d.with_reminders}</b> with reminders on</span>`;
-  bars($('c-cat'), d.by_category.map(r => ({label: (CAT[r.category] || ['', r.category])[0] + ' ' + (CAT[r.category] || ['', r.category])[1], v: Number(r.usd)})));
-  bars($('c-city'), d.by_city.map(r => ({label: '📍 ' + esc(r.city), v: Number(r.usd)})), {gold: true});
-  bars($('c-country'), d.by_country.map(r => ({label: flag(r.country) + esc(r.country), v: Number(r.usd), extra: r.people + (r.people === 1 ? ' delegate' : ' delegates')})));
-  daysChart($('c-day'), d.by_day);
-  $('roles').textContent = d.by_role.length ? d.by_role.map(r => `${r.n} ${ROLE[r.role] || r.role}`).join(', ') : 'nobody yet';
-  $('r-rate').value = d.rate; $('rate-note').textContent = Number(d.rate).toLocaleString('en-US');
-  $('d-updated').textContent = 'Live · updated ' + new Date().toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'});
+  SS.set('uzs_admin', CODE); D = d; ROWS = rows || []; show('dash'); render(); placeMarkers();
   clearInterval(timer); timer = setInterval(() => { if (!document.hidden && CODE) load() }, 60000);
+}
+function render() {
+  const d = D;
+  // Delegate-level indicators from the anonymous export (delegates who have logged at least one spend).
+  const people = {};
+  ROWS.forEach(r => { const p = people[r.participant_ref] || (people[r.participant_ref] = {out: false, first: r.first_visit}); if (r.city && r.city !== 'Tashkent') p.out = true });
+  const P = Object.values(people), known = P.filter(p => p.first === true || p.first === false);
+  odo($('k-total'), usd(d.total_usd));
+  $('k-total-s').textContent = `≈ ${Math.round(d.total_usd * d.rate).toLocaleString('en-US')} UZS`;
+  odo($('k-del'), d.participants.toLocaleString('en-US')); $('k-del-s').textContent = t('k.del.s', {n: d.active_today});
+  odo($('k-cty'), String(d.by_country.length));
+  odo($('k-out'), pct(P.length ? P.filter(p => p.out).length / P.length : 0));
+  odo($('k-first'), pct(known.length ? known.filter(p => p.first === true).length / known.length : 0));
+  const cat = t('cat'), city = t('city');
+  bars($('c-cat'), d.by_category.map(r => ({lead: `<svg class="icon"><use href="#i-${['food','shopping','transport','sightseeing','hotel','other'].includes(r.category) ? r.category : 'other'}"/></svg>`, label: esc(cat[r.category] || r.category), v: Number(r.usd)})));
+  bars($('c-city'), d.by_city.map(r => ({lead: '<svg class="icon" style="color:var(--gold-deep)"><use href="#i-pin"/></svg>', label: esc(city[r.city] || r.city), v: Number(r.usd)})));
+  let rn = null; try { rn = LANG === 'en' ? null : new Intl.DisplayNames([LANG], {type: 'region'}) } catch (e) {}
+  bars($('c-country'), d.by_country.map(r => { const c = GM && GM.COUNTRY_BY_NAME ? GM.COUNTRY_BY_NAME[r.country] : null; const nm = c && rn ? (rn.of(c[1]) || r.country) : r.country;
+    return {lead: `<span class="cc">${c ? c[1] : '··'}</span>`, label: esc(nm), v: Number(r.usd), extra: r.people === 1 ? t('delegates1') : t('delegatesN', {n: r.people})} }));
+  days($('c-day'), d.by_day);
+  $('roles').textContent = d.by_role.length ? d.by_role.map(r => `${r.n} ${r.role.replace('_', ' ')}`).join(', ') : 'nobody yet';
+  $('withrem').textContent = d.with_reminders;
+  $('r-rate').value = d.rate; $('note').textContent = t('note', {r: Number(d.rate).toLocaleString('en-US')});
+  $('d-updated').textContent = t('updated', {t: new Date().toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'})});
 }
 async function exportCsv() {
   const rows = await rpc('admin_export', {p_code: CODE});

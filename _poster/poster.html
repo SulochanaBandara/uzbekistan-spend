@@ -1,0 +1,52 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+:root{--night:#0B192C;--teal:#0E8A8A;--teal-hi:#14B8A6;--gold:#D9A441;--ivory:#F7F4EC}
+*{box-sizing:border-box}
+html,body{margin:0;width:1200px;height:1800px;background:var(--night);overflow:hidden}
+.p{position:relative;width:1200px;height:1800px;color:var(--ivory);font-family:'Jakarta',sans-serif;background:radial-gradient(70% 45% at 50% 52%,#173556 0%,var(--night) 70%)}
+.band{position:absolute;left:0;right:0;height:92px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='92' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23D9A441' stroke-width='1.1'%3E%3Cpath d='M60 18l9.9 17.1L87 25.2l-4.1 19.4L102 54l-17.1 9.9L94.8 81 75.4 76.9 66 96 56.1 78.9 39 88.8l4.1-19.4L24 60l17.1-9.9L31.2 33l19.4 4.1z' transform='translate(0 3)'/%3E%3Ccircle cx='60' cy='63' r='13'/%3E%3Cpath d='M0 0l18 18M120 0l-18 18M0 120l18-18M120 120l-18-18'/%3E%3C/g%3E%3C/svg%3E") repeat-x center/92px;opacity:.55}
+.band.t{top:22px}.band.b{bottom:22px}
+.rule{position:absolute;left:60px;right:60px;height:1px;background:rgba(217,164,65,.6)}
+.rule.t{top:128px}.rule.b{bottom:128px}
+.plaque{position:absolute;top:172px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:36px;background:var(--ivory);border:1.5px solid rgba(217,164,65,.8);border-radius:22px;padding:18px 40px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.plaque img{height:118px;width:auto;display:block}
+.plaque i{width:1.5px;height:84px;background:rgba(11,25,44,.16)}
+.kick{position:absolute;top:372px;left:0;right:0;text-align:center;font-size:25px;font-weight:600;color:var(--gold);letter-spacing:.01em}
+h1{position:absolute;top:410px;left:80px;right:80px;margin:0;text-align:center;font:500 84px/1.02 'Fraunces',serif;font-variation-settings:"opsz" 144;letter-spacing:-.02em}
+.globe{position:absolute;left:50%;top:560px;width:900px;height:900px;transform:translateX(-50%);opacity:.95}
+.globe canvas{width:100%;height:100%}
+.qr{position:absolute;left:50%;top:660px;transform:translateX(-50%);width:560px;padding:38px;background:var(--ivory);border-radius:30px;box-shadow:0 0 0 10px rgba(217,164,65,.9),0 0 0 11px rgba(11,25,44,.6),0 40px 80px rgba(0,0,0,.5)}
+.qr img{display:block;width:484px;height:484px}
+.qr .mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:118px;height:118px;border-radius:24px;background:var(--ivory);display:grid;place-items:center}
+.qr .mid img{width:100px;height:100px}
+.steps{position:absolute;top:1340px;left:80px;right:80px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid rgba(217,164,65,.55);border-bottom:1.5px solid rgba(217,164,65,.55)}
+.step{padding:28px 24px 30px;text-align:center}
+.step+.step{border-left:1.5px solid rgba(217,164,65,.35)}
+.step b{display:block;font:600 22px 'JBMono',monospace;color:var(--gold);margin-bottom:10px}
+.step span{display:block;font:500 34px/1.15 'Fraunces',serif;font-variation-settings:"opsz" 48}
+.step small{display:block;font-size:20px;color:rgba(247,244,236,.68);margin-top:8px}
+.url{position:absolute;top:1560px;left:0;right:0;text-align:center;font:600 30px 'JBMono',monospace;color:var(--gold);letter-spacing:.01em}
+.foot{position:absolute;top:1612px;left:0;right:0;text-align:center;font-size:20px;color:rgba(247,244,236,.62)}
+</style></head><body><div class="p">
+<div class="band t"></div><div class="rule t"></div>
+<div class="plaque"><img src="simcc@3x.png"><i></i><img src="steam-ahead-2026@3x.png"><i></i><img src="yala@3x.png"></div>
+<div class="kick">STEAM AHEAD 2026 and YALA 2026 in Uzbekistan</div>
+<h1>Every so’m you spend here, counted</h1>
+<div class="globe"><canvas id="g"></canvas></div>
+<div class="qr"><img src="qr.svg"><div class="mid"><img src="../icon-192.png"></div></div>
+<div class="steps">
+ <div class="step"><b>1</b><span>Scan</span><small>with your phone camera</small></div>
+ <div class="step"><b>2</b><span>Join in 30 sec</span><small>or Continue with Google</small></div>
+ <div class="step"><b>3</b><span>Log in 5 sec</span><small>in so’m or US dollars</small></div>
+</div>
+<div class="url">sulochanabandara.github.io/uzbekistan-spend</div>
+<div class="foot">Reminders at 9:00, 14:00 and 20:00 Tashkent time. Only combined totals are shared.<br>English / Oʻzbekcha / Русский / 中文 / Bahasa Indonesia / Tiếng Việt</div>
+<div class="rule b"></div><div class="band b"></div>
+</div>
+<script type="module">
+import {mountGlobe, COUNTRIES} from '../assets/globe.js';
+const m=['Sri Lanka','Malaysia','Indonesia','Vietnam','Kazakhstan','India','Philippines','Mongolia','Singapore','Thailand','China','Kyrgyzstan'].map(n=>({location:COUNTRIES.find(c=>c[0]===n).slice(2),size:0.035}));
+window.G=mountGlobe(document.getElementById('g'),{markers:m,focus:[33,78],spin:false});
+</script>
+</body></html>
